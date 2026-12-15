@@ -27,7 +27,7 @@ const originalTitle=document.title;
 let selected='All', current=null, opener=null, refreshLab=null;
 const matches=p=>selected==='All'||selected===p.category;
 const actions={
- insurance:'Model extreme claims',credit:'Test a review cutoff',
+ insurance:'Simulate large insurance claims',credit:'Adjust the risk threshold',
  'green-gdp':'Explore the Green GDP model',
  pricing:'Test a price cut',benford:'Explore the Fourier model'
 };

@@ -33,7 +33,7 @@ GitHub Pages serves the root of the main branch. The public case studies contain
 
 | Model | Try this |
 | --- | --- |
-| [Extreme claims](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#model-tail-risk) | Compare the fixed estimate with a changing threshold before and after week 32. Change the lookback window to see how quickly the estimate reacts. |
+| [Large insurance claims](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#model-tail-risk) | Compare the fixed estimate with a changing threshold before and after week 32. Change the lookback window to see how quickly the estimate reacts. |
 | [Green GDP](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#model-green-gdp) | Change forest cover and pollution in year 6. See how both the weights and the environmental score respond. |
 | [Annual insurance losses](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#model-insurance) | Compare a typical annual claims budget with the average cost of the worst 5% of years. |
 | [Credit scoring](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#model-credit) | Lower the review cutoff from 50 to 40. How many more risks does the team catch, and how much work does that add? |
