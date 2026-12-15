@@ -1,0 +1,110 @@
+// Project narratives and public exhibits. All numerical examples using synthetic
+// inputs are identified in the relevant case study.
+const work = [
+{
+ id:'housing', category:'Analytics', field:'Real estate', title:'College-town home sales',
+ summary:'How missing dates change what 35,442 home sales can tell a buyer about time on the market.',
+ context:'Individual project · BDI 475', methods:'SQL, Python, JavaScript',
+ question:'How long does it take to sell near campus?',
+ intro:'A buyer comparing homes near a university needs to know which sales went under contract quickly. A missing contract date can look like a same-day sale if a dashboard fills blanks with zero.',
+ contribution:'I designed Campus Comps around a buyer’s choices of campus, budget, and bedroom count. I directed a coding agent to build the site and used SQL checks to reconcile the totals. The distance view shows a count alongside the median so a buyer can judge how many homes are comparable.',
+ exhibit:'Which sales can answer the timing question?',
+ chart:'sales', note:'The price range includes both endpoints. The final group has a listing date and a contract date.',
+ conclusion:'I kept real same-day contracts at zero days and excluded the 7,343 sales missing at least one date from the timing calculation. That leaves out 20.8% of in-range sales. Those homes still count in price comparisons.',
+ limit:'The dataset spans 18 cities near 11 campuses. Distances are straight-line estimates. The source uses public listings and does not verify them against county records.',
+ source:'University of Illinois–Deloitte Foundation Center for Business Emerging Technologies, College-town home sales dataset v1.0, March 2026. Website and checks built with Codex.',
+ links:[['Explore Campus Comps','https://hhhhyyyyyy21035.github.io/BDI475-Hongyi.He-/'],['Read the data notes','https://github.com/hhhhyyyyyy21035/BDI475-Hongyi.He-/blob/main/docs/data_description_sheet.md']]
+},
+{
+ id:'benford',category:'Analytics',field:'Audit analytics',title:'Benford’s law & Fourier analysis',
+ summary:'An unusual pattern in 2024 asset filings prompted a second look at the same 523 companies a year later.',
+ context:'Independent research · BDI 513',methods:'Mathematica, Fourier analysis, Monte Carlo',
+ question:'Should an unusual digit pattern change the audit queue?',
+ intro:'Two reported balances of $120 and $125 both add one to the first-digit count for 1. Their exact positions on a log scale differ. I used that difference to look for clustering that a first-digit check could miss.',
+ contribution:'I screened 4,739 positive year-end asset balances from US-based issuers. I compared a first-digit chi-square test with a scan across 20 Fourier frequencies, using simulations to calibrate the largest amplitude. Business Equipment stood out in 2024. The first-digit p-value was 0.458 and the Fourier p-value was about 0.031.',
+ exhibit:'Did the pattern repeat?',
+ chart:'fourier',note:'Fourier amplitude at frequency 12 on the same 523 issuers. Larger values indicate stronger clustering at that frequency.',
+ conclusion:'The signal weakened in 2025. The targeted follow-up returned a p-value of about 0.913. I recommended keeping the regular audit schedule and looking again if the pattern recurs or conflicts with filing evidence.',
+ limit:'The initial screen covered 12 industries. After a Holm correction, the 2024 Fourier p-value for Business Equipment was about 0.371. The original 585 issuers became 584 after a date check, then 523 with data in both years. A digit pattern alone cannot establish misreporting.',
+ source:'SEC XBRL Assets, filing dates and SIC codes. Industry groupings follow the 12-industry definitions in Kenneth French’s Data Library.',
+ links:[['SEC datasets','https://www.sec.gov/edgar/sec-api-documentation'],['Industry definitions','https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/det_12_ind_port.html']]
+},
+{
+ id:'hospital',category:'Analytics',field:'Health care',title:'US hospital quality',
+ summary:'Linking hospital ratings to county insurance coverage without counting the same hospital twice.',
+ context:'Team 09 · BADM 554',methods:'BigQuery, DuckDB, SQL',
+ question:'How do hospital ratings vary with county insurance coverage?',
+ intro:'Joining hospitals to counties by ZIP code turned 5,419 hospital records into 7,607 rows. Some ZIP codes cross county boundaries. Counting every match would give some hospitals extra weight.',
+ contribution:'I prepared CDC PLACES annual checkup data and integrated four sources into 9,630 county-year records, each identified by a five-digit county FIPS code and year. Our team used state and county names to resolve ZIP matches and excluded 201 ambiguous hospitals. We kept each source’s own year and marked missing records explicitly.',
+ exhibit:'Average CMS stars by county uninsured rate',
+ chart:'hospital',note:'2023 warehouse snapshot. Each rated hospital receives equal weight. The last two groups contain just 12 and 2 rated hospitals.',
+ conclusion:'Hospitals in counties under 5% uninsured averaged 3.44 stars. Those in the two bands from 10% to under 20% averaged 3.12. The 0.32-star difference gives a planning team a starting point for a local review.',
+ limit:'The comparison is descriptive. The 2023 label identifies our snapshot, not a verified CMS measurement year. The resources data covered 2020–21, so I kept it out of this comparison.',
+ source:'Team 09 with Hwee Hong Chia and Jaqueline Chavez Ruiz. Sources include CMS Hospital General Information, CDC PLACES, HRSA Area Health Resources Files, and Census SAHIE.'
+},
+{
+ id:'insurance',category:'Risk & finance',field:'Actuarial science',title:'Insurance tail risk',
+ summary:'What happens beyond the loss threshold? Compare two portfolios with the same value at risk.',
+ context:'Independent undergraduate thesis · XJTLU',methods:'Monte Carlo, extreme value theory, portfolio optimization',
+ question:'Can two insurers face the same cutoff but different capital needs?',
+ intro:'A loss threshold tells an insurer how often it might be exceeded. To plan for a difficult year, the insurer also needs to know how large losses could be once they cross that threshold.',
+ contribution:'I reviewed the literature, processed claims, simulated loss distributions, and compared value at risk (VaR) with tail value at risk (TVaR). I used a threshold that varied over time with extreme value theory to study changing exposure, then explored how an insurer could allocate capital across a portfolio.',
+ exhibit:'Stress the largest loss',
+ chart:'insurance',note:'Illustrative portfolios of 100 equally likely losses each, in thousands of dollars. These are teaching examples, separate from the thesis data.',
+ conclusion:'Both portfolios have 95 losses at or below $100,000. Changing just the largest loss leaves 95% VaR fixed. TVaR moves because it averages the five largest losses. That is why I consider both measures when comparing capital needs.',
+ limit:'Very high thresholds leave few extreme observations for estimation. Lower thresholds bring more ordinary claims into the tail model. The choice of threshold affects the estimate.',
+ source:'Hongyi He, Application of Risk Measurement and Risk Management to Insurance Companies, BSc final-year project, Xi’an Jiaotong-Liverpool University, 2025.'
+},
+{
+ id:'credit',category:'Risk & finance',field:'Credit risk',title:'Credit early warnings',
+ summary:'A hands-on look at the trade-off between missing a risky account and sending too many alerts.',
+ context:'Financial leasing internship',methods:'ROC, KS statistic, cost-sensitive thresholds',
+ question:'Which accounts should a credit team review first?',
+ intro:'A review team has limited time. A low alert threshold can send many healthy accounts to the queue, but a high threshold may leave a serious risk unnoticed.',
+ contribution:'During my financial leasing internship, I worked on a credit early-warning model. I considered credit histories, industry sentiment, and behavioral signals. I compared how well the scores separated cases using ROC and KS statistics, then considered the cost of missed risks when setting review priorities.',
+ exhibit:'Set the review threshold',
+ chart:'credit',note:'Illustrative scores for 12 fictional accounts, including four higher-risk cases. The example contains no client data or internal thresholds.',
+ conclusion:'I used the trade-off to think about tiers of action. High-risk cases warrant a prompt review. Accounts close to the cutoff can be monitored for changes instead of entering the same queue.',
+ limit:'The demonstration shows how a cutoff works. A real review policy needs out-of-sample validation, current data, and an estimate of how much each error costs.',
+ source:'My internship experience in financial leasing. The scores and labels below the model description were created only to demonstrate the decision rule.'
+},
+{
+ id:'pricing',category:'Analytics',field:'Retail pricing',title:'Grocery price gaps',
+ summary:'How to compare two different pack sizes and decide when there is enough evidence to recommend a price change.',
+ context:'Team 2 · Business practicum',methods:'Python, matched products, elasticity analysis',
+ question:'Is the store brand really cheaper?',
+ intro:'Two cans can have different shelf prices and different weights. I wanted to check whether a lower shelf price translated to the same saving per ounce.',
+ contribution:'I checked matched fish products across quarters and normalized prices by package size. I also presented our team’s analysis of order changes around price changes. We separated divisions reporting the same event from genuinely distinct changes.',
+ exhibit:'Compare shelf price with unit price',
+ chart:'pricing',note:'Worked example with fictional pack sizes and prices. It illustrates the calculation without disclosing any retailer’s data.',
+ conclusion:'For each pair I divided the difference in unit prices by the national brand’s unit price. I kept that comparison separate from demand estimation. Too few eligible price changes in fish meant I could not support a reliable own-price estimate for the category.',
+ limit:'A store can stock up ahead of a promotion. Orders then rise even if shoppers buy the same amount. I would check promotion dates and shopper sales before recommending a change.',
+ source:'Team 2 retail pricing practicum. I worked on fish comparisons and presented the team’s own-price analysis. Partner data and product identifiers are omitted.'
+},
+{
+ id:'coffee',category:'Risk & finance',field:'Financial markets',title:'Starbucks & market volatility',
+ summary:'Starbucks shares grew more volatile after two CEO returns. So did the broader market.',
+ context:'Individual time series study',methods:'Mathematica, Python, block bootstrap',
+ question:'Did Starbucks become calmer when Howard Schultz returned?',
+ intro:'I measured how much Starbucks shares moved around five CEO transitions. To put each swing in perspective, I calculated the same measure for the S&P 500 over exactly the same trading days.',
+ contribution:'I used 60 common daily log returns before and after each transition, excluding the event day. I annualized the sample standard deviation by multiplying it by the square root of 252. A block bootstrap helped me assess uncertainty while preserving short runs of consecutive observations.',
+ exhibit:'Annualized volatility before and after',
+ chart:'coffee',note:'Percent per year, calculated from daily log price returns. Choose a transition to compare the stock with the index.',
+ conclusion:'Volatility rose for both Starbucks and the index after the 2008 and 2022 returns. Across all five transitions, each 99% bootstrap interval for the relative change contained 1. I could not isolate a clear leadership effect.',
+ limit:'The analysis uses event windows. Broader market moves and other company news can also affect those windows.',
+ source:'Wolfram FinancialData for Starbucks and the S&P 500. I used Mathematica for the original analysis and a ChatGPT-assisted Python extension for the uncertainty checks.'
+},
+{
+ id:'campus',category:'Venture',field:'Entrepreneurship',title:'Campus student services',
+ summary:'Building a student services network with China Unicom, from IELTS preparation to support for student well-being.',
+ context:'University venture · Team lead',methods:'Service design, partnerships, operations',
+ question:'How could one team connect students to different kinds of help?',
+ intro:'A student preparing for IELTS and a classmate struggling with a course might both ask for help with studying. The right person to help them would be different. Coordinating the introductions became a central part of my work.',
+ contribution:'I led a team of more than ten people and worked with China Unicom to bring together over a dozen types of student services. I coordinated with our partner, recruited tutors, and organized online guidance.',
+ exhibit:'How we matched a request to a service',
+ chart:'campus',note:'A selection of services from the venture, reconstructed from my project experience.',
+ conclusion:'In August 2023, we expanded the network to include psychological support resources. When students were under pressure, more academic tutoring was only one possible response. The team needed options beyond coursework.',
+ limit:'The lesson I took into later analytics work was to ask what decision a person faces before choosing how to categorize their request.',
+ source:'Campus venture in collaboration with China Unicom. I led coordination and recruiting. The team and participating tutors delivered the services together.'
+}
+];

@@ -1,0 +1,105 @@
+const gallery=document.querySelector('#gallery');
+const filters=document.querySelector('#filters');
+const dialog=document.querySelector('#study');
+const panel=document.querySelector('#study-body');
+const originalTitle=document.title;
+let selected='All', current=null, opener=null;
+const matches=p=>selected==='All'||selected===p.category;
+
+function drawGallery(){
+  const list=work.filter(matches);
+  for(const button of filters.querySelectorAll('button')){
+    button.setAttribute('aria-pressed',button.dataset.group===selected)
+  }
+  document.getElementById('match-count').textContent=list.length+(list.length===1?' project':' projects');
+  gallery.innerHTML=list.map(p=>
+    '<article class="card"><a href="#case-'+p.id+'" aria-haspopup="dialog" aria-label="Read '+p.title+'">'+
+    '<div class="cover"><img src="art/'+p.id+'.svg" alt="" width="800" height="480"></div>'+
+    '<p class="field">'+p.field+'</p><h3>'+p.title+'</h3><p class="summary">'+p.summary+'</p></a></article>'
+  ).join('');
+}
+for(const name of ['All',...new Set(work.map(p=>p.category))]){
+  const button=document.createElement('button');
+  button.dataset.group=name;
+  button.innerHTML=name+(name==='All'?' <span>'+work.length+'</span>':'');
+  button.onclick=()=>{selected=name;drawGallery()};
+  filters.appendChild(button);
+}
+drawGallery();
+
+function route(){
+  const p=work.find(item=>location.hash==='#case-'+item.id);
+  if(!p){
+    if(dialog.open)dialog.close();
+    document.title=originalTitle;
+    current=null;
+    if(opener?.isConnected)opener.focus({preventScroll:true});
+    opener=null;
+    return
+  }
+  if(!dialog.open)opener=gallery.querySelector('a[href="#case-'+p.id+'"]');
+  if(!matches(p)){selected='All';drawGallery()}
+  current=p;
+  document.title=p.title+' | Hongyi He';
+  const list=work.filter(matches);
+  const next=list[(list.indexOf(p)+1)%list.length];
+  panel.innerHTML=
+    '<div class="case-hero"><img width="800" height="480" alt="" src="art/'+p.id+'.svg"><div><p class="field">'+p.field+'</p><h2 id="case-title">'+p.title+'</h2><p class="role">'+p.context+'</p></div></div>'+
+    '<div class="case-copy">'+
+    '<h3>'+p.question+'</h3><p>'+p.intro+'</p>'+
+    '<h4>My contribution</h4><p>'+p.contribution+'</p><p class="methods">'+p.methods+'</p>'+
+    '<figure><h4>'+p.exhibit+'</h4><figcaption>'+p.note+'</figcaption><div class="exhibit"></div></figure>'+
+    '<h4>'+(p.id==='campus'?'What changed':'What I learned')+'</h4><p>'+p.conclusion+'</p><p>'+p.limit+'</p>'+
+    (p.links?'<div class="external">'+p.links.map(([name,url])=>'<a href="'+url+'">'+name+'</a>').join('')+'</div>':'')+
+    '<aside><b>Sources &amp; credits</b><p>'+p.source+'</p></aside>'+
+    '<div class="end"><button class="btn outline" data-dismiss>Back to projects</button>'+
+    (list.length>1?'<button type="button" class="btn primary" data-next="'+next.id+'">Next project</button>':'')+'</div></div>';
+  drawExhibit(p.chart, panel.querySelector('.exhibit'));
+  if(!dialog.open)dialog.showModal();
+  dialog.scrollTop=0;
+  dialog.querySelector('.dismiss').focus({preventScroll:true});
+}
+function dismissStudy(){
+  if(history.state?.openedHere){history.back();return}
+  history.replaceState(null,'','#work');route();
+  document.getElementById('work').scrollIntoView()
+}
+gallery.addEventListener('click',ev=>{
+  const a=ev.target.closest('a');
+  if(!a||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey||ev.button!==0)return;
+  ev.preventDefault();
+  history.pushState({openedHere:true},'',a.hash);
+  route();
+});
+dialog.addEventListener('cancel',e=>{e.preventDefault();dismissStudy()});
+dialog.addEventListener('click',e=>{
+  const next=e.target.closest('[data-next]');
+  if(next){
+    history.replaceState(history.state,'','#case-'+next.dataset.next);
+    route();
+  }else if(e.target.closest('[data-dismiss]'))dismissStudy();
+  else if(e.target===dialog){
+    const box=dialog.getBoundingClientRect();
+    if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)dismissStudy()
+  }
+});
+window.addEventListener('popstate',route);
+window.addEventListener('hashchange',()=>{if((current?'#case-'+current.id:'')!==location.hash)route()});
+route();
+
+const copyButton=document.getElementById('copy-email');
+let timer;
+copyButton.addEventListener('click',async ()=>{
+ const address=document.querySelector('a.email');
+ try{
+   await navigator.clipboard.writeText(address.textContent);
+   copyButton.querySelector('span').textContent='Copied';
+ }catch{
+   const selection=window.getSelection();
+   const range=document.createRange();
+   range.selectNodeContents(address);selection.removeAllRanges();selection.addRange(range);
+   copyButton.querySelector('span').textContent='Selected';
+ }
+ clearTimeout(timer);
+ timer=setTimeout(()=>copyButton.querySelector('span').textContent='Copy',2500)
+});

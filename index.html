@@ -10,6 +10,9 @@
 <link rel="preload" href="fonts/Fraunces_400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script defer src="terrain.js"></script>
+<script defer src="projects.js"></script>
+<script defer src="exhibits.js"></script>
+<script defer src="gallery.js"></script>
 </head>
 <body id="top">
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -30,13 +33,16 @@
 <div class="wrap intro">
 <p class="eyebrow">Business analytics &amp; actuarial science</p>
 <h1 id="name">Hongyi He<span>.</span></h1>
-<p class="lede">I’m an MS in Business Analytics student at the University of Illinois Urbana-Champaign. I study how uncertainty shapes decisions in insurance, credit, and pricing.</p>
+<p class="lede">I’m pursuing an MS in Business Analytics at the University of Illinois Urbana-Champaign. I study how uncertainty shapes decisions in insurance, credit, and pricing.</p>
 <div class="actions"><a class="btn primary" href="#work"><svg class="icon" aria-hidden="true"><use href="#tiles"/></svg>View projects</a><a class="btn outline" href="https://github.com/hhhhyyyyyy21035"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a></div>
 </div>
 </section>
 <section class="wrap section" id="work" aria-labelledby="worktitle">
-<div class="bar"><h2 id="worktitle">Selected work</h2></div>
+<div class="bar"><h2 id="worktitle">Selected work</h2>
+<div role="group" id="filters" aria-label="Filter projects"></div></div>
+<span id="match-count" class="visually-hidden" role="status"></span>
 <div id="gallery"></div>
+<noscript>To use the interactive project gallery, please enable JavaScript.</noscript>
 </section>
 <section id="about">
 <div class="wrap section about-layout">
@@ -48,11 +54,14 @@
 </div></div>
 </section>
 </main>
+<dialog id="study" aria-labelledby="case-title">
+<div class="toolbar"><span>Project details</span><button type="button" class="dismiss" data-dismiss aria-label="Close project"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
+<div id="study-body"></div></dialog>
 <footer id="contact">
 <div class="wrap section">
 <h2>Get in touch</h2>
 <p>I welcome conversations about analytics roles, research, and collaboration.</p>
-<div class="actions"><a class="email" href="mailto:hongyihe0602@163.com">hongyihe0602@163.com</a><a class="btn" href="https://github.com/hhhhyyyyyy21035/Hongyi-He-Portfolio/issues"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub Issues</a></div>
+<div class="actions"><div class="email-row"><a class="email" href="mailto:hongyihe0602@163.com">hongyihe0602@163.com</a><button id="copy-email" type="button" aria-label="Copy email address"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span role="status">Copy</span></button></div><a class="btn" href="https://github.com/hhhhyyyyyy21035/Hongyi-He-Portfolio/issues"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub Issues</a></div>
 <div class="fine"><span>© 2026 Hongyi He</span><a href="#top">Back to top</a></div>
 </div>
 </footer>
