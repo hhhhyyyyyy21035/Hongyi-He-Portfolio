@@ -1,5 +1,5 @@
 # Hongyi He
-I study how insurers prepare for expensive years, how lenders prioritize credit alerts and how stock prices move around changes in leadership. These eight projects also cover retail, housing, health care, auditing and a campus venture.
+I study how insurers prepare for extreme losses, how countries measure the environmental cost of growth and how lenders prioritize credit alerts. This portfolio includes eight projects, a co-authored paper and my professional experience.
 
 [Visit the portfolio](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/)
 
@@ -13,14 +13,19 @@ GitHub Pages serves the root of the main branch. The public case studies contain
 
 | Project | What to explore |
 | --- | --- |
-| [Insurance tail risk](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#case-insurance) | See why two insurers with the same loss cutoff might need different cushions |
+| [Insurance tail risk](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#case-insurance) | Compare fixed and changing estimates of extreme claims across six simulated months |
+| [Green GDP](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#case-green-gdp) | See why our team recommended a switch for China and cautioned against a global switch |
 | [Credit early warnings](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#case-credit) | Weigh missed risks against extra reviews |
-| [Starbucks volatility](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#case-coffee) | Compare five CEO transitions with a market benchmark |
-| [College-town home sales](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#case-housing) | See how missing dates can make homes look like they sold instantly |
 | [Benford’s law and Fourier analysis](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#case-benford) | Find out why a second look at 523 companies led me to recommend routine review |
+| [College-town home sales](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#case-housing) | See how missing dates can make homes look like they sold instantly |
 | [US hospital quality](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#case-hospital) | Compare hospital ratings across counties with different levels of insurance coverage |
+| [Starbucks volatility](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#case-coffee) | Compare five CEO transitions with a market benchmark |
 | [Grocery price gaps](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#case-pricing) | See when the cheaper can costs more per ounce |
-| [Campus student services](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#case-campus) | How a student team coordinated service providers |
+
+## Research and experience
+
+- [Research & Publications](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#research) features my work with Hongbo Kan on how investment banks can use virtual spaces for client services. [Read the conference paper](https://doi.org/10.54254/2754-1169/77/20241645).
+- [Experience & Leadership](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#experience) covers my work at China Mobile and AXA China Region, plus the campus support network I founded.
 
 ## Interactive models
 
@@ -33,13 +38,13 @@ GitHub Pages serves the root of the main branch. The public case studies contain
 | [Retail pricing](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#model-pricing) | Exclude seven promotions and see how much of the link between discounts and larger orders remains. |
 | [Benford and Fourier analysis](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#model-benford) | Change one balance to see which differences a first-digit count misses. |
 
-The examples run in the browser. Their results describe fictional scenarios. The project overviews identify the original work and sources.
+The four models run in the browser and use illustrative data. The insurance overview also shows six months of results from Table 4.6 of my thesis. The Green GDP overview reports our team’s ten-year projections. The project overviews identify the original work and sources.
 
 ## Checking the calculations
 
 Run `node tests/models.cjs` with Node.js 18 or later from the repository root. No package installation is needed. The checks cover empirical tail averages, the analytical loss mean, pairwise AUC, empirical KS, classification at each cutoff, both pricing samples, and the two-vector Fourier identity. They check the public demonstrations only.
 
 ## Credits
-Project-level sources and group contributions appear in each case study. Illustrations are original editorial graphics. The homepage terrain is decorative. The site serves local subsets of DM Sans and Fraunces under the SIL Open Font License. License texts are in the fonts directory. The insurance simulation uses Tommy Ettinger’s Mulberry32 generator. The credit and pricing examples use the Park–Miller generator with multiplier 48271.
+Project-level sources and group contributions appear in each case study. The project illustrations are original editorial graphics. The first-page preview of [the conference paper](https://doi.org/10.54254/2754-1169/77/20241645) is © 2024 Hongyi He and Hongbo Kan, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The preview omits the authors’ email addresses. The homepage terrain is decorative. The site serves local subsets of DM Sans and Fraunces under the SIL Open Font License. License texts are in the fonts directory. The insurance simulation uses Tommy Ettinger’s Mulberry32 generator. The credit and pricing examples use the Park–Miller generator with multiplier 48271.
 
 [Read the development and AI-use record](AGENT_LOG.md).

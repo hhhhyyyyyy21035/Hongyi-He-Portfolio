@@ -1,17 +1,30 @@
 // The overview describes the work. Each example identifies its own data.
 const work = [
 {
- id:'insurance',category:'Risk & finance',field:'Actuarial science',title:'Extreme insurance losses',
- summary:'I simulated insurance claims to see how much an insurer might need to set aside for its worst years.',
- context:'Independent thesis · XJTLU',methods:'Monte Carlo simulation, extreme value theory, portfolio optimization',
- question:'When does an insurer need a bigger cushion?',
- answer:'Suppose two insurers each pay over $100,000 in claims in 5% of years. The one that pays more in those years may need to set aside more money.',
- contribution:'I simulated insurance claims and compared two numbers for each portfolio. The first tells an insurer where the worst 5% of years begin. The second tells it how much those years cost on average.',
- exhibit:'What if the worst year gets worse?',
- chart:'insurance',note:'Illustration with 100 possible losses per portfolio. Move the slider to change just the largest loss in one portfolio.',
- detail:'The threshold is called value at risk (VaR). The average beyond it is tail value at risk (TVaR). In the example, both portfolios share the same 95 smallest losses. The slider changes only the average of the five largest losses.',
- limit:'In my thesis I also let the threshold for extreme claims change over time. A high threshold leaves few observations to study. A low one includes routine claims. I examined how that choice affects the amount of capital an insurer might set aside.',
- source:'Hongyi He, Application of Risk Measurement and Risk Management to Insurance Companies, BSc final-year project, Xi’an Jiaotong-Liverpool University, 2025.'
+ id:'insurance',category:'Risk & finance',field:'Actuarial science · Thesis',title:'Extreme insurance losses',
+ summary:'How much should insurers set aside? In one simulated month, updating the model raised the estimate for extreme losses by 14.2%.',
+ context:'Independent final-year project · XJTLU · 2025',methods:'Monte Carlo simulation, extreme value theory, portfolio optimization',
+ question:'When should an insurer revisit its reserves?',
+ answer:'In month 114 of my simulation, the model that tracked recent claims estimated <strong>14.2% higher losses</strong> in the worst 1% of cases than the fixed model did. I’d use that gap as a reason to review reserves.',
+ contribution:'I simulated ten years of claims and tracked the largest claim each month. I tested how the estimate changed when I let recent claims determine what counted as extreme. I also studied how spreading risk across insurance lines affected total losses.',
+ exhibit:'Two estimates of extreme losses',
+ chart:'tail-risk',note:'The chart tracks the average of the largest 1% of monthly maximum claims. Choose a month to compare the two estimates in simulated loss units.',
+ detail:'I smoothed a rolling cutoff with LOESS and fitted a generalized Pareto distribution to claims above it. The chart shows 99% tail value at risk (TVaR) for months 110–115. The fixed model uses one cutoff for the full sample.',
+ limit:'The gap measures how much the estimates differ. The simulation does not establish which estimate is more accurate. When too few claims crossed the cutoff, I left the estimate out of the longer series.',
+ source:'Hongyi He, Application of Risk Measurement and Risk Management to Insurance Companies, BSc final-year project, Xi’an Jiaotong-Liverpool University, 2025. Table 4.6, pp. 40–41.'
+},
+{
+ id:'green-gdp',category:'Analytics',field:'Economic modeling · MCM/ICM',title:'Green GDP and growth',
+ summary:'Should countries subtract pollution and resource costs from GDP? We recommended it for China and explained why it could hurt energy producers.',
+ context:'2023 MCM/ICM · Problem F · Team 2319777',methods:'Indicator weighting, hierarchical clustering, regression, sensitivity analysis',
+ question:'Should every country switch to Green GDP?',
+ answer:'We recommended a switch for China. Our model suggested that cleaner growth could outweigh the short-term cost. In economies that depend heavily on energy production, the change could slow growth enough to make a global switch hard to justify.',
+ contribution:'I standardized nearly 40 years of global data and weighted eight environmental indicators. I helped group countries by economic activity, tested how well the models fit the data and wrote the China case study on energy use, pollution and daily life.',
+ exhibit:'One starting point, two paths over ten years',
+ chart:'green-gdp',note:'Our global environmental index combines eight indicators. A higher score means better environmental conditions. Both scenarios start at 0.62.',
+ detail:'I used entropy weights and coefficients of variation to combine the indicators. I helped fit growth curves for economies driven by energy, industry or technology. In my sensitivity checks, Pearson correlations between fitted and observed values exceeded 0.85 for these curves.',
+ limit:'Those correlations describe fit to existing data. The ten-year scores are projections. We sometimes used global averages when local costs were unavailable, which made country estimates less precise.',
+ source:'Team 2319777, The Great GDP Comes “Great” Pollution: Green GDP is All We Need. 2023 MCM/ICM, Problem F. Sections 7–9 cover the global scenarios, the China case and sensitivity checks.'
 },
 {
  id:'credit',category:'Risk & finance',field:'Credit risk',title:'Credit early warnings',
@@ -25,33 +38,6 @@ const work = [
  detail:'I used ROC curves and the KS statistic to check how well credit scores separated higher-risk accounts from the rest. I then considered how much a missed case could cost compared with the work of investigating a false alarm.',
  limit:'A lender would need to test the policy on newer accounts and estimate the cost of both errors before choosing a review threshold.',
  source:'My internship in financial leasing. The examples use fictional scores and thresholds to protect client information.'
-},
-{
- id:'coffee',category:'Risk & finance',field:'Financial markets',title:'Starbucks and CEO changes',
- summary:'Starbucks shares swung more widely after both of Howard Schultz’s returns as CEO. So did the broader market.',
- context:'Independent market study',methods:'Mathematica, Python, time series analysis, block bootstrap',
- question:'Did Starbucks stock settle down when its CEO returned?',
- answer:'After Howard Schultz returned in 2008 and 2022, Starbucks stock became more volatile. The S&amp;P 500 did too, so I couldn’t pin the change on leadership.',
- contribution:'I compared daily price swings in Starbucks shares and the S&amp;P 500 over the same 60 trading days before and after each of five CEO changes.',
- exhibit:'How much did prices swing?',
- chart:'coffee',note:'A higher percentage means larger swings in daily returns. Choose a date to compare Starbucks with the market.',
- detail:'I excluded the transition day and calculated annualized volatility from daily log returns. I resampled consecutive blocks of trading days to keep short-term patterns intact.',
- limit:'Across all five transitions, each 99% confidence interval for the relative change included 1, the value for no change relative to the market. Other company news could also influence the results.',
- source:'Wolfram FinancialData for Starbucks and the S&P 500. I used Mathematica for the original analysis and a ChatGPT-assisted Python extension for the uncertainty checks.'
-},
-{
- id:'housing',category:'Analytics',field:'Real estate',title:'Home sales near campus',
- summary:'I built a tool for comparing home prices and selling times near 11 campuses. It keeps missing dates from looking like instant sales.',
- context:'Independent project · BDI 475',methods:'SQL, Python, JavaScript',
- question:'Which sales can tell us how fast homes sell?',
- answer:'Of 35,371 sales in the price range, 28,028 had both a listing date and a contract date. Counting missing dates as zero days would make homes look like they sold faster.',
- contribution:'I designed Campus Comps so buyers can compare homes by campus, budget and bedroom count. I used SQL to check which sales belonged in each comparison and kept genuine same-day contracts at zero days.',
- exhibit:'Which sales could I use?',
- chart:'sales',note:'The 7,343 sales with missing dates still count for price comparisons. They drop out only when measuring time on the market.',
- detail:'I directed a coding agent to build the site and reconciled the totals with SQL. The distance view shows the median and the number of comparable sales together. Of the homes in the price range, 20.8% lacked a listing date or a contract date.',
- limit:'The dataset covers 18 cities near 11 campuses. Distances are straight-line estimates. The source uses public listings without checking them against county records.',
- source:'University of Illinois–Deloitte Foundation Center for Business Emerging Technologies, College-town home sales dataset v1.0, March 2026. Website and checks built with Codex.',
- links:[['Explore Campus Comps','https://hhhhyyyyyy21035.github.io/BDI475-Hongyi.He-/'],['Read the data notes','https://github.com/hhhhyyyyyy21035/BDI475-Hongyi.He-/blob/main/docs/data_description_sheet.md']]
 },
 {
  id:'benford',category:'Analytics',field:'Audit analytics',title:'Unusual patterns in filings',
@@ -68,6 +54,20 @@ const work = [
  links:[['SEC datasets','https://www.sec.gov/edgar/sec-api-documentation'],['Industry definitions','https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/det_12_ind_port.html']]
 },
 {
+ id:'housing',category:'Analytics',field:'Real estate',title:'Home sales near campus',
+ summary:'I built a tool for comparing home prices and selling times near 11 campuses. It keeps missing dates from looking like instant sales.',
+ context:'Independent project · BDI 475',methods:'SQL, Python, JavaScript',
+ question:'Which sales can tell us how fast homes sell?',
+ answer:'Of 35,371 sales in the price range, 28,028 had both a listing date and a contract date. Counting missing dates as zero days would make homes look like they sold faster.',
+ contribution:'I designed Campus Comps so buyers can compare homes by campus, budget and bedroom count. I used SQL to check which sales belonged in each comparison and kept genuine same-day contracts at zero days.',
+ exhibit:'Which sales could I use?',
+ chart:'sales',note:'The 7,343 sales with missing dates still count for price comparisons. They drop out only when measuring time on the market.',
+ detail:'I directed a coding agent to build the site and reconciled the totals with SQL. The distance view shows the median and the number of comparable sales together. Of the homes in the price range, 20.8% lacked a listing date or a contract date.',
+ limit:'The dataset covers 18 cities near 11 campuses. Distances are straight-line estimates. The source uses public listings without checking them against county records.',
+ source:'University of Illinois–Deloitte Foundation Center for Business Emerging Technologies, College-town home sales dataset v1.0, March 2026. Website and checks built with Codex.',
+ links:[['Explore Campus Comps','https://hhhhyyyyyy21035.github.io/BDI475-Hongyi.He-/'],['Read the data notes','https://github.com/hhhhyyyyyy21035/BDI475-Hongyi.He-/blob/main/docs/data_description_sheet.md']]
+},
+{
  id:'hospital',category:'Analytics',field:'Health care',title:'Hospital ratings and coverage',
  summary:'I combined four datasets to compare hospital ratings. Hospitals in counties with fewer uninsured residents averaged 0.32 more stars in our comparison.',
  context:'Team 09 · BADM 554',methods:'SQL, BigQuery, DuckDB, data validation',
@@ -81,6 +81,19 @@ const work = [
  source:'Team 09 with Hwee Hong Chia and Jaqueline Chavez Ruiz. Sources include CMS Hospital General Information, CDC PLACES, HRSA Area Health Resources Files, and Census SAHIE.'
 },
 {
+ id:'coffee',category:'Risk & finance',field:'Financial markets',title:'Starbucks and CEO changes',
+ summary:'Starbucks shares swung more widely after both of Howard Schultz’s returns as CEO. So did the broader market.',
+ context:'Independent market study',methods:'Mathematica, Python, time series analysis, block bootstrap',
+ question:'Did Starbucks stock settle down when its CEO returned?',
+ answer:'After Howard Schultz returned in 2008 and 2022, Starbucks stock became more volatile. The S&amp;P 500 did too, so I couldn’t pin the change on leadership.',
+ contribution:'I compared daily price swings in Starbucks shares and the S&amp;P 500 over the same 60 trading days before and after each of five CEO changes.',
+ exhibit:'How much did prices swing?',
+ chart:'coffee',note:'A higher percentage means larger swings in daily returns. Choose a date to compare Starbucks with the market.',
+ detail:'I excluded the transition day and calculated annualized volatility from daily log returns. I resampled consecutive blocks of trading days to keep short-term patterns intact.',
+ limit:'Across all five transitions, each 99% confidence interval for the relative change included 1, the value for no change relative to the market. Other company news could also influence the results.',
+ source:'Wolfram FinancialData for Starbucks and the S&P 500. I used Mathematica for the original analysis and a ChatGPT-assisted Python extension for the uncertainty checks.'
+},
+{
  id:'pricing',category:'Analytics',field:'Retail pricing',title:'Grocery prices per ounce',
  summary:'I compared canned fish prices per ounce and checked whether stores ordered more after a price cut.',
  context:'Team 2 · Business practicum',methods:'Python, matched products, price elasticity',
@@ -92,18 +105,5 @@ const work = [
  detail:'I calculated the savings per ounce relative to the national brand. For the order analysis, we counted a price change reported by several divisions as a single event.',
  limit:'Stores may stock up before a promotion even if shoppers buy the same amount. I would check promotion dates and sales to shoppers before recommending a new price.',
  source:'Team 2 retail pricing practicum. I worked on fish comparisons and presented the team’s own-price analysis. Partner data and product identifiers are omitted.'
-},
-{
- id:'campus',category:'Startup',field:'Entrepreneurship',title:'Campus support network',
- summary:'I led a team of more than ten people connecting students with tutors, IELTS preparation and mental health resources.',
- context:'University venture · Team lead',methods:'Service design, partnerships, operations',
- question:'How could students find the right kind of help?',
- answer:'Our team brought more than a dozen services into one network. Students could ask for help with a course, exam preparation or personal stress.',
- contribution:'I led a team of more than ten people, coordinated our partnership with China Unicom, recruited tutors and organized online guidance.',
- exhibit:'How we matched requests to services',
- chart:'campus',note:'Three examples from the student network.',
- detail:'In August 2023, we added psychological support resources. A student asking for study help might be struggling with stress, so we needed a way to connect them with someone beyond our tutoring team.',
- limit:'That experience changed how I group requests. I start by asking what kind of support would actually help the student.',
- source:'Campus venture in collaboration with China Unicom. I led coordination and recruiting. The team and participating tutors delivered the services together.'
 }
 ];

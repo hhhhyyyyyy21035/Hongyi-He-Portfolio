@@ -76,7 +76,39 @@ function drawExhibit(id,host) {
        '<p class="math">'+((b>a)===(d>c)?'Volatility '+(b>a?'rose':'fell')+' for both Starbucks and the market.':'Starbucks shares became '+(b>a?'more':'less')+' volatile while the market became '+(d>c?'more':'less')+' volatile.')+'</p>'
    })
  }
- if(id==='campus'){
-    show('<dl class="services"><dt>Preparing for IELTS</dt><dd>Connect students with language test preparation.</dd><dt>Working through a course</dt><dd>Match the subject with a tutor who can offer online guidance.</dd><dt>Managing personal stress</dt><dd>Point students toward psychological support resources.</dd></dl>')
+ if(id==='green-gdp'){
+   show('<div class="green-scenarios">'+bars([
+     ['Starting index',0.62],['Year 10 · GDP',0.65],['Year 10 · Green GDP',0.73]
+   ],1,fix)+'</div><p class="math">Our model projected a <b>0.08-point</b> advantage for Green GDP worldwide. The cost of switching varied by country.</p>')
+ }
+ if(id==='tail-risk'){
+   // Table 4.6, 99% TVaR in the thesis's simulated loss units.
+   const fixed=398.47, rolling=[408.24,414.02,427.65,444.64,455.02,418.87];
+   const x=i=>100*i+50, y=v=>155-(v-390)*1.9;
+   const points=rolling.map((v,i)=>x(i)+','+y(v)).join(' ');
+   show(`<div class="tail-key"><span>Updated estimate</span><span>Fixed estimate</span></div>
+    <svg class="tail-plot" viewBox="0 0 600 172" aria-hidden="true">
+      <path d="M0 40H600M0 90H600" stroke="#d1dbee" stroke-width="1"/>
+      <line class="selected-month" y1="6" y2="166" stroke="#b0c8ee" stroke-width="42" stroke-opacity=".32"/>
+      <line x1="0" x2="600" y1="${y(fixed)}" y2="${y(fixed)}" stroke="#0a716e" stroke-width="3" stroke-dasharray="8 6"/>
+      <polyline points="${points}" fill="none" stroke="#174eca" stroke-width="3.5" stroke-linejoin="round"/>
+      ${rolling.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="6" fill="white" stroke="#174eca" stroke-width="3"/>`).join('')}
+    </svg>
+    <div class="months" role="group" aria-label="Simulation month">${rolling.map((v,i)=>
+      `<button type="button" aria-label="Month ${110+i}">${110+i}</button>`).join('')}</div>
+    <div class="month-result" role="status"></div>`);
+   const buttons=host.querySelectorAll('.months button'),dots=host.querySelectorAll('circle');
+   const select=i=>{
+     const val=rolling[i], diff=((val/fixed-1)*100).toFixed(1);
+     for(const attr of ['x1','x2'])host.querySelector('.selected-month').setAttribute(attr,x(i));
+     buttons.forEach((b,j)=>{
+       b.setAttribute('aria-pressed',String(i===j));
+       dots[j].setAttribute('r',i===j?9:6);
+       dots[j].setAttribute('fill',i===j?'#174eca':'white');
+     });
+     host.querySelector('.month-result').innerHTML=`<b>Month ${110+i}</b> · The updated estimate was <b>${fix(val)}</b> units, ${diff}% above the fixed estimate of ${fix(fixed)}.`;
+   };
+   buttons.forEach((button,i)=>button.addEventListener('click',()=>select(i)));
+   select(4);
  }
 }

@@ -1,3 +1,23 @@
+// Keep the same section links on narrow screens and full-size displays.
+const menu=document.querySelector('.nav-toggle');
+const nav=menu.closest('nav');
+const closeMenu=()=>menu.setAttribute('aria-expanded','false');
+menu.hidden=false;
+menu.addEventListener('click',()=>{
+  menu.setAttribute('aria-expanded',String(menu.getAttribute('aria-expanded')!=='true'));
+});
+document.addEventListener('click',ev=>{
+  if(!nav.contains(ev.target)||ev.target.closest('a'))closeMenu();
+});
+nav.addEventListener('keydown',ev=>{
+  if(ev.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){
+    closeMenu();
+    menu.focus();
+  }
+});
+nav.addEventListener('focusout',ev=>{if(!nav.contains(ev.relatedTarget))closeMenu()});
+window.matchMedia('(max-width: 760px)').addEventListener('change',closeMenu);
+
 const gallery=document.querySelector('#gallery');
 const filters=document.querySelector('#filters');
 const dialog=document.querySelector('#study');
@@ -49,8 +69,12 @@ function overview(p){
       <h3>My role</h3><p>${p.contribution}</p>
       ${Labs.available(p.id)?`<button class="model-link" type="button" data-switch="model">${glyph}${actions[p.id]}</button>`:''}
       <figure><h3>${p.exhibit}</h3><figcaption>${p.note}</figcaption><div class="exhibit"></div></figure>
+      ${p.id==='insurance'?`<details class="notes">
+        <summary>Why the largest losses matter</summary>
+        <div>In this separate example, both insurers pay more than $100,000 in five out of 100 years. Change the largest loss for one insurer and see how the average for its five worst years changes.
+        <div class="exhibit loss-example"></div></div></details>`:''}
       <details class="notes">
-        <summary>${p.id==='campus'?'How the network grew':'Methods and limitations'}</summary>
+        <summary>Methods and limitations</summary>
         <div><p class="methods">${p.methods}</p><p>${p.detail}</p><p>${p.limit}</p></div>
       </details>
       ${p.links?`<div class="external">${p.links.map(([name,url])=>`<a href="${url}">${name}</a>`).join('')}</div>`:''}
@@ -59,7 +83,8 @@ function overview(p){
         ${list.length>1?`<button type="button" class="btn primary" data-next="${next.id}">Next project</button>`:''}
       </div>
     </div>`;
-  drawExhibit(p.chart, panel.querySelector('.exhibit'));
+  drawExhibit(p.chart, panel.querySelector('figure .exhibit'));
+  if(p.id==='insurance')drawExhibit('insurance',panel.querySelector('.loss-example'));
 }
 
 let lastRoute=null;
