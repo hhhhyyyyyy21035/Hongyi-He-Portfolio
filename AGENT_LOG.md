@@ -47,3 +47,9 @@ Codex wrote numerical checks in [tests/models.cjs](tests/models.cjs) and exercis
 - The insurance, credit and price calculators are new illustrations of the methods. No calculator input represents an underlying customer, employer, or partner record.
 - The campus venture account omits user-count and retention claims that varied between drafts.
 - GitHub contains only the web portfolio, documentation and assets. No private source documents or client files were added.
+
+## Readability review
+
+Hongyi wanted visitors to understand each project at a glance. Codex rewrote the eight summaries and put each question, finding and personal contribution above the exhibit. The four interactive examples now lead with a plain-language interpretation that changes with the controls. Technical explanations remain available in expandable sections.
+
+Codex checked all eight overviews, the four model controls and their resets, and previewed layouts at widths from 320 to 410 CSS pixels. The numerical examples use the same data and calculations as before.

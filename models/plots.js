@@ -34,9 +34,9 @@ const Plots=(()=>{
      a+=note(L+i*dx+(k===tickCount?dx:0),B+21,label,k===tickCount?'end':'middle');
    }
    const split=x(d.quantile);
-   a+=line(split,T-3,split,B,ink,1.6,'4 3')+note(split,T-10,'VaR','middle',ink);
+   a+=line(split,T-3,split,B,ink,1.6,'4 3')+note(split,T-10,'Cutoff','middle',ink);
    return svg('Annual loss distribution. The vertical line marks the loss cutoff. The final bin includes all higher losses.',W,H,a)+
-    legend([[blue,'Share of simulated years'],[orange,'Worst '+d.tailCount+' years']])
+    legend([[blue,'Years at or below cutoff'],[orange,'Worst '+d.tailCount.toLocaleString('en-US')+' years']])
  }
 
  function roc(curve,now){

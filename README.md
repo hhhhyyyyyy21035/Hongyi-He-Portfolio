@@ -1,5 +1,5 @@
 # Hongyi He
-Personal portfolio of business analytics, actuarial research and a campus venture.
+I study how insurers prepare for expensive years, how lenders prioritize credit alerts and how stock prices move around changes in leadership. These eight projects also cover retail, housing, health care, auditing and a campus venture.
 
 [Visit the portfolio](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/)
 
@@ -13,27 +13,27 @@ GitHub Pages serves the root of the main branch. The public case studies contain
 
 | Project | What to explore |
 | --- | --- |
-| [Insurance tail risk](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#case-insurance) | Stress a portfolio’s worst loss |
-| [Credit early warnings](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#case-credit) | Adjust a threshold and inspect classification errors |
+| [Insurance tail risk](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#case-insurance) | See why two insurers with the same loss cutoff might need different cushions |
+| [Credit early warnings](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#case-credit) | Weigh missed risks against extra reviews |
 | [Starbucks volatility](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#case-coffee) | Compare five CEO transitions with a market benchmark |
-| [College-town home sales](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#case-housing) | Which sales remain in a time-on-market calculation |
-| [Benford’s law and Fourier analysis](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#case-benford) | The same cohort of issuers a year later |
-| [US hospital quality](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#case-hospital) | Switch from average star rating to group size |
-| [Grocery price gaps](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#case-pricing) | Change a package size and compare unit prices |
+| [College-town home sales](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#case-housing) | See how missing dates can make homes look like they sold instantly |
+| [Benford’s law and Fourier analysis](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#case-benford) | Find out why a second look at 523 companies led me to recommend routine review |
+| [US hospital quality](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#case-hospital) | Compare hospital ratings across counties with different levels of insurance coverage |
+| [Grocery price gaps](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#case-pricing) | See when the cheaper can costs more per ounce |
 | [Campus student services](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#case-campus) | How a student team coordinated service providers |
 
 ## Interactive models
 
-[Technical skills](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#skills) links each method to a project. In the four studies below, select **Overview** for the original work or **Modeling & methodology** to try an example and examine its assumptions.
+[Technical skills](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#skills) links each method to a project. Select **Overview** for the question, the finding and my role. Select **Try the model** to change the example. Expand the notes below each chart for the technical details.
 
 | Model | Try this |
 | --- | --- |
-| [Annual insurance losses](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#model-insurance) | Change the Pareto shape or claim frequency. Compare VaR and TVaR across 10,000 simulated years and check the theoretical mean. |
-| [Credit scoring](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#model-credit) | Adjust the cutoff on 300 synthetic test cases. Compare the changing confusion matrix with the fixed AUC and KS. |
-| [Retail pricing](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#model-pricing) | Remove seven promotional events and see how the fitted line and bootstrap interval move. |
-| [Benford and Fourier analysis](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#model-benford) | Keep the first digit fixed and vary the second balance and frequency. Compare the geometry with the separate filing study. |
+| [Annual insurance losses](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#model-insurance) | Compare a typical annual claims budget with the average cost of the worst 5% of years. |
+| [Credit scoring](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#model-credit) | Lower the review cutoff from 50 to 40. How many more risks does the team catch, and how much work does that add? |
+| [Retail pricing](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#model-pricing) | Exclude seven promotions and see how much of the link between discounts and larger orders remains. |
+| [Benford and Fourier analysis](https://hhhhyyyyyy21035.github.io/Hongyi-He-Portfolio/#model-benford) | Change one balance to see which differences a first-digit count misses. |
 
-The examples run in the browser. The simulations use fixed seeds so that anyone can reproduce the displayed comparisons. The synthetic measurements describe these examples only.
+The examples run in the browser. Their results describe fictional scenarios. The project overviews identify the original work and sources.
 
 ## Checking the calculations
 

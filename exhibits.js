@@ -30,20 +30,20 @@ function drawExhibit(id,host) {
    show(bars([['Completed sales',35442],['$10,000 to $5 million',35371],['Both dates recorded',28028]],35442,num))
  }
  if(id==='fourier'){
-   show(bars([['2024',.1024],['2025',.0147]],.12,x=>x.toFixed(4))+'<p class="math">The matched sample’s amplitude fell by '+((1-.0147/.1024)*100).toFixed(1)+'%.</p>')
+   show(bars([['2024',.1024],['2025',.0147]],.12,x=>x.toFixed(4))+'<p class="math">The strength of the pattern fell by '+((1-.0147/.1024)*100).toFixed(1)+'%.</p>')
  }
  if(id==='hospital'){
    const groups=['Under 5%','5% to <10%','10% to <15%','15% to <20%','20% to <25%','25% to <30%','30% or more'];
    const stars=[3.44,3.22,3.12,3.12,3.26,3.42,4];
    const n=[302,1610,854,163,81,12,2];
-   switcher('Measure',['Average stars out of 5','Rated hospital count'],i=>
-    bars(groups.map((group,k)=>[group,i?n[k]:stars[k],i?'':'n = '+num(n[k])]),i?Math.max(...n):5,i?num:fix)
+   switcher('Measure',['Average rating out of 5','Rated hospital count'],i=>
+    bars(groups.map((group,k)=>[group,i?n[k]:stars[k],i?'':num(n[k])+' hospitals']),i?Math.max(...n):5,i?num:fix)+'<p class="math">'+(i?'Only two rated hospitals fall in the last group. Each has a large effect on its average.':'The highest average comes from just two hospitals. The larger groups give a better basis for comparison.')+'</p>'
    )
  }
  if(id==='insurance'){
    slider('Largest loss',200,1000,25,550,x=>'$'+num(x*1000),x=>
-    bars([['95% VaR · Both portfolios',100],['95% TVaR · Baseline',150],['95% TVaR · Adjusted',(110+125+145+170+x)/5]],310,v=>'$'+num(v*1000))+
-    '<p class="math">The baseline’s five largest losses are $110k, $125k, $145k, $170k and $200k. Replace the last with $'+num(x*1000)+' and the average becomes $'+num((550+x)*200)+'.</p>'
+    bars([['Loss cutoff for both portfolios',100],['Worst five years · Original average',150],['Worst five years · New average',(550+x)/5]],310,v=>'$'+num(v*1000))+
+    '<p class="math">'+(x===200?'Both portfolios have the same losses. Increase the largest loss to see what changes.':'The cutoff stays at $100,000, but the worst five years now cost $'+num((x-200)*200)+' more on average.')+'</p>'
    )
  }
  if(id==='credit'){
@@ -58,8 +58,8 @@ function drawExhibit(id,host) {
    slider('Store brand pack size',3,8,1,5,x=>x+' oz',x=>{
      const own=1.8/x,national=2.4/6;
      const d=(40*x-180)*100/(40*x);
-     return bars([['Store brand',own,'$1.80 for '+x+' oz'],['National brand',national,'$2.40 for 6 oz']],.6,v=>'$'+v.toFixed(3)+'/oz')+
-       '<p class="math">The store brand costs 25% less per can and '+(Math.round(Math.abs(d)*10)/10).toFixed(1)+'% '+(d>0?'less':'more')+' per ounce.</p>'
+     return bars([['Store brand',own,'$1.80 for '+x+' oz'],['National brand',national,'$2.40 for 6 oz']],.6,v=>'$'+v.toFixed(3).replace(/(\.\d\d)0$/,'$1')+'/oz')+
+       '<p class="math">The store brand costs 25% less per can '+(d>0?'and ':'but ')+(Math.round(Math.abs(d)*10)/10).toFixed(1)+'% '+(d>0?'less':'more')+' per ounce.</p>'
    })
  }
  if(id==='coffee'){
@@ -72,7 +72,8 @@ function drawExhibit(id,host) {
    ];
    switcher('CEO transition',events.map(e=>e[0]),i=>{
      const [,a,b,c,d]=events[i];
-     return bars([['Starbucks · Before',a],['Starbucks · After',b],['S&P 500 · Before',c],['S&P 500 · After',d]],100,pct)
+     return bars([['Starbucks · Before',a],['Starbucks · After',b],['S&P 500 · Before',c],['S&P 500 · After',d]],100,pct)+
+       '<p class="math">'+((b>a)===(d>c)?'Volatility '+(b>a?'rose':'fell')+' for both Starbucks and the market.':'Starbucks shares became '+(b>a?'more':'less')+' volatile while the market became '+(d>c?'more':'less')+' volatile.')+'</p>'
    })
  }
  if(id==='campus'){

@@ -26,12 +26,11 @@
 /* Interactive studies */
 .lab{padding:1.95rem 3rem 2.6rem;font-size:1.04rem;color:#33425b;line-height:1.55}
 .lab :is(h2,h3,h4,summary,dt,dd,legend){color:var(--ink)}
-.lab h2{font-size:clamp(2rem,3vw,2.65rem);letter-spacing:-.046em}
+.lab h2{font-size:clamp(2rem,3vw,2.65rem);letter-spacing:-.046em;text-wrap:balance}
 .lab h4{font:700 1.16rem/1.35 DM,Arial,sans-serif;letter-spacing:-.02em;margin:1.65rem 0 .48rem}
 .lab p+p,.lab h2+p{margin-top:.7rem}
 .lab .field{margin:0 0 .4rem}
-.lab .demo-source{font-size:.945rem;border-left:3px solid #da6336;padding:0 .9rem;margin:1rem 0 1.4rem;color:#48556b}
-.lab-inputs{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1.2rem;background:#eaf1fc;padding:1.1rem 1.3rem;border-radius:.9rem .9rem 0 0}
+.lab-inputs{display:flex;align-items:flex-end;flex-wrap:wrap;gap:.6rem 1.2rem;background:#eaf1fc;padding:1.1rem 1.3rem;border-radius:.9rem .9rem 0 0}
 .tune{display:grid;flex:1 1 9rem;grid-template-columns:1fr auto;gap:.18rem .6rem;align-items:center;min-width:0}
 .tune label,.switch legend{font-weight:700;font-size:.915rem;color:var(--ink)}
 .tune output{color:#113ea1;font-weight:bold;font-size:1rem;font-variant-numeric:tabular-nums}
@@ -67,10 +66,24 @@
 .matrix td:not(:empty){font-size:1.15rem;font-weight:700;font-variant-numeric:tabular-nums;background:#e9f5f2;color:#075e54;border-radius:5px;padding:.6rem .35rem}
 .matrix td.error:not(:empty){color:#9e3d17;background:#ffeadf}
 .matrix p{margin-top:.6rem;font-size:.92rem}
-.phase-text h4,.interpret h4{margin-top:0}
+.phase-text h4{margin-top:0}
 .phases .plotted{max-width:262px;margin:auto}
-.interpret{margin:1.2rem 0;padding:1.1rem 1.3rem;background:#e7f3f0;border-radius:.8rem;color:#204f4d}
-.interpret h4{color:#114d47}
+.interpret{margin:1.15rem 0;padding:.9rem 1.15rem;background:#e7f3f0;border-left:3px solid #10786e;color:#164e4b}
+.interpret p:first-child{font-size:1.18rem;color:#083f39;line-height:1.4}
+.interpret p+p{margin-top:.42rem;font-size:1rem;line-height:1.45}
+.lab-intro .field{font-size:.875rem;letter-spacing:.06em;margin-bottom:.55rem}
+.lab-result .plot{border-radius:0 0 .88rem .88rem;border-top:0}
+.lab-result .plot p,.technical .dual-plot+p{margin-top:1rem;font-size:1rem}
+.lab-result .plot p{color:var(--shade)}
+.technical .stats{border-top:1px solid #dae2ee;border-radius:.75rem}
+.notes .tune{margin-bottom:1rem}
+.balance-line{display:grid;grid-template-columns:1.4fr 1fr 1fr;align-items:center;gap:.6rem;font-size:1rem}
+.balance-line+.balance-line{margin-top:.45rem}
+.balance-line b{padding:.45rem;background:#edf2fa;color:#22385c;border-radius:.4rem;text-align:center;font-size:1.28rem;font-variant-numeric:tabular-nums}
+.balance-line+.balance-line b{color:#0e645a;background:#e6f4f2}
+.balance-line+.balance-line b:last-child{color:#1c50ad;background:#eaf0ff}
+.credit-bars .track{height:.88rem}
+.credit-bars .row+.row{margin-top:1.25rem}
 .equation{font-family:Georgia,'Times New Roman',serif;background:#eef3fa;border-radius:.6rem;color:#102f64;margin:1rem 0;text-align:center;padding:1rem .8rem;font-size:1.29rem;line-height:1.6;overflow-wrap:anywhere}
 .equation sub,.equation sup{font-size:.75em;line-height:0}
 .lab-notes{border-top:1px solid var(--line);margin-top:1.65rem}
@@ -109,13 +122,16 @@
  .tune{flex-basis:100%}.switch:only-of-type{flex-grow:1}
  .plot,.dual-plot{padding:1.05rem .75rem}
  .plot-key{font-size:.86rem;gap:.4rem .8rem}
- .interpret{padding:1rem}.equation{font-size:1.16rem}
+ .interpret{padding:.76rem .9rem;margin:1rem 0}.interpret p:first-child{font-size:1.08rem}
+ .balance-line{gap:.35rem;grid-template-columns:1.2fr 1fr 1fr}
+ .balance-line b{font-size:1.13rem;padding:.42rem .18rem}
+ .lab-intro .field{letter-spacing:.03em}.equation{font-size:1.16rem}
  .skill-set .eyebrow{font-size:.79rem}
  .skill-list em{font-size:.96rem}
 }
 @media(max-width:510px){
  .brand span{display:none}.brand img{display:block;width:2.05rem}nav{gap:1.04rem}
- .views .long-title{display:none}.views{gap:1.2rem}
+ .views{gap:1.2rem}
  .switch{flex:1 1 100%}
  .reset-model{min-height:2.1rem}
  .lab .end .btn{padding-inline:.87rem}
