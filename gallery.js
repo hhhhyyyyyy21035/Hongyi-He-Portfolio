@@ -16,7 +16,7 @@ nav.addEventListener('keydown',ev=>{
   }
 });
 nav.addEventListener('focusout',ev=>{if(!nav.contains(ev.relatedTarget))closeMenu()});
-window.matchMedia('(max-width: 760px)').addEventListener('change',closeMenu);
+window.matchMedia('(max-width: 900px)').addEventListener('change',closeMenu);
 
 const gallery=document.querySelector('#gallery');
 const filters=document.querySelector('#filters');
@@ -27,9 +27,11 @@ const originalTitle=document.title;
 let selected='All', current=null, opener=null, refreshLab=null;
 const matches=p=>selected==='All'||selected===p.category;
 const actions={
- insurance:'Simulate insurance losses',credit:'Adjust the review threshold',
- pricing:'Compare orders with and without promotions',benford:'See what first digits miss'
+ insurance:'Model extreme claims',credit:'Test a review cutoff',
+ 'green-gdp':'Explore the Green GDP model',
+ pricing:'Test a price cut',benford:'Explore the Fourier model'
 };
+const primaryModel=p=>p.id==='insurance'?'tail-risk':p.id;
 const glyph='<svg class="icon" aria-hidden="true"><use href="#model-icon"/></svg>';
 const compactChart=window.matchMedia('(max-width:590px)');
 compactChart.addEventListener('change',()=>{if(dialog.open&&refreshLab)refreshLab()});
@@ -44,7 +46,7 @@ function drawGallery(){
     <article class="card"><a href="#case-${p.id}" aria-haspopup="dialog" aria-label="Read ${p.title}">
     <div class="cover"><img src="art/${p.id}.svg" alt="" width="800" height="480"></div>
     <p class="field">${p.field}</p><h3>${p.title}</h3><p class="summary">${p.summary}</p></a>
-    ${Labs.available(p.id)?`<a class="model-link" aria-haspopup="dialog" href="#model-${p.id}">${glyph}${actions[p.id]}</a>`:''}
+    ${Labs.available(p.id)?`<a class="model-link" aria-haspopup="dialog" href="#model-${primaryModel(p)}">${glyph}${actions[p.id]}</a>`:''}
     </article>`).join('');
 }
 for(const name of ['All',...new Set(work.map(p=>p.category))]){
@@ -56,7 +58,7 @@ for(const name of ['All',...new Set(work.map(p=>p.category))]){
 }
 drawGallery();
 
-function overview(p){
+function overview(p,modelId){
   const list=work.filter(matches);
   const next=list[(list.indexOf(p)+1)%list.length];
   panel.innerHTML=`
@@ -68,7 +70,7 @@ function overview(p){
       <p class="case-answer">${p.answer}</p>
       <h3>My role</h3><p>${p.contribution}</p>
       ${p.process?`<ol class="case-process">${p.process.map(([step,body])=>`<li><b>${step}</b><p>${body}</p></li>`).join('')}</ol>`:''}
-      ${Labs.available(p.id)?`<button class="model-link" type="button" data-switch="model">${glyph}${actions[p.id]}</button>`:''}
+      ${Labs.available(p.id)?`<button class="model-link" type="button" data-switch="model" data-model="${modelId}">${glyph}${modelId==='insurance'?'Model annual losses':actions[p.id]}</button>`:''}
       <figure><h3>${p.exhibit}</h3><figcaption>${p.note}</figcaption><div class="exhibit"></div></figure>
       ${p.id==='insurance'?`<details class="notes">
         <summary>Why the largest losses matter</summary>
@@ -88,28 +90,47 @@ function overview(p){
   if(p.id==='insurance')drawExhibit('insurance',panel.querySelector('.loss-example'));
 }
 
-let lastRoute=null;
+let lastRoute=null, mounted=null;
 function route(){
   if(location.hash===lastRoute)return;
   lastRoute=location.hash;
-  const model=location.hash.startsWith('#model-');
-  const p=work.find(item=>location.hash==='#case-'+item.id||(Labs.available(item.id)&&location.hash==='#model-'+item.id));
-  refreshLab=null;
+  const parts=/^#(case|model|formula)-([a-z0-9-]+)$/.exec(location.hash);
+  const view=parts?.[1], id=parts?.[2];
+  const projectId=view!=='case'&&id==='tail-risk'?'insurance':id;
+  const p=work.find(item=>item.id===projectId&&(view==='case'||Labs.available(id)));
   if(!p){
     if(dialog.open)dialog.close();
     document.title=originalTitle;
     current=null;
+    refreshLab=null;
+    mounted=null;
     if(opener?.isConnected)opener.focus({preventScroll:true});
     opener=null;
     return
   }
   if(!matches(p)){selected='All';drawGallery()}
   current=p;
-  document.title=p.title+(model?' · Interactive example':'')+' | Hongyi He';
-  views.innerHTML=Labs.available(p.id)?`<a href="#case-${p.id}" data-switch="overview" aria-current="${!model}">Overview</a>
-    <a href="#model-${p.id}" data-switch="model" aria-current="${model}">${glyph}<span>Try the model</span></a>`:'Project details';
-  if(model)refreshLab=Labs.mount(panel,p.id);
-  else overview(p);
+  const modelId=view==='case'?(p.id==='insurance'&&mounted==='insurance'?mounted:primaryModel(p)):id;
+  document.title=p.title+({model:' · Interactive model',formula:' · Formulas',case:''}[view])+' | Hongyi He';
+  views.innerHTML=Labs.available(modelId)?`<a href="#case-${p.id}" data-switch="overview" aria-current="${view==='case'}">Overview</a>
+    <a href="#model-${modelId}" data-switch="model" aria-current="${view==='model'}">${glyph}<span>Model</span></a>
+    <a href="#formula-${modelId}" data-switch="formula" aria-current="${view==='formula'}"><span class="fx" translate="no">ƒ(x)</span>Formulas</a>`:'Project details';
+  if(view==='case'){
+    mounted=null;
+    refreshLab=null;
+    overview(p,modelId);
+  }else{
+    // Keep the current input values and results when switching views.
+    if(mounted!==modelId){
+      refreshLab=Labs.mount(panel,modelId);
+      mounted=modelId;
+    }
+    panel.querySelector('.lab').classList.toggle('show-math',view==='formula');
+    for(const a of panel.querySelectorAll('.related-models a')){
+      a.href=a.hash.replace(/^#(formula|model)-/,'#'+view+'-');
+      a.dataset.switch=view;
+    }
+  }
   if(!dialog.open)dialog.showModal();
   dialog.scrollTop=0;
   dialog.querySelector('.dismiss').focus({preventScroll:true});
@@ -122,10 +143,10 @@ function dismissStudy(){
 function ordinary(ev){
  return !ev.metaKey&&!ev.ctrlKey&&!ev.shiftKey&&!ev.altKey&&ev.button===0
 }
-for(const container of [gallery,document.querySelector('#skills')]){
+for(const container of [gallery,document.querySelector('#skills'),document.querySelector('#models')]){
  container.addEventListener('click',ev=>{
    const a=ev.target.closest('a');
-   if(!a||!ordinary(ev))return;
+   if(!a||!ordinary(ev)||!/^#(case|model|formula)-/.test(a.hash))return;
    ev.preventDefault();
    opener=a;
    history.pushState({openedHere:true},'',a.hash);
@@ -139,8 +160,8 @@ dialog.addEventListener('click',e=>{
   if(toggle){
     if(toggle.tagName==='A'&&!ordinary(e))return;
     e.preventDefault();
-    const prefix=toggle.dataset.switch==='model'?'#model-':'#case-';
-    history.replaceState(history.state,'',prefix+current.id);
+    const target=toggle.hash||(toggle.dataset.switch==='overview'?'#case-'+current.id:'#model-'+(toggle.dataset.model||primaryModel(current)));
+    history.replaceState(history.state,'',target);
     route()
   }else if(next){
     history.replaceState(history.state,'','#case-'+next.dataset.next);

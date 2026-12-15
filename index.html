@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#fafaf7">
 <link rel="icon" href="art/mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/Fraunces_400Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="style.css?v=5b3307b574">
-<link rel="stylesheet" href="models/labs.css?v=d4392ea976">
+<link rel="stylesheet" href="style.css?v=cbd6ab63cc">
+<link rel="stylesheet" href="models/labs.css?v=96ac00e59b">
 <script defer src="terrain.js?v=7ea6474e9a"></script>
 <script defer src="projects.js?v=3a6b11740d"></script>
 <script defer src="exhibits.js?v=262d98a9b2"></script>
@@ -18,8 +18,10 @@
 <script defer src="models/pricing-model.js?v=f3c9ef4b6f"></script>
 <script defer src="models/fourier-model.js?v=1fc0c34631"></script>
 <script defer src="models/plots.js?v=ebdd8a6b39"></script>
-<script defer src="models/labs.js?v=f4c959ecf6"></script>
-<script defer src="gallery.js?v=a6f6b34f3e"></script>
+<script defer src="models/tail-risk.js?v=aa5dd62d01"></script>
+<script defer src="models/green-gdp.js?v=bd3ef46c13"></script>
+<script defer src="models/labs.js?v=b98b4cbef3"></script>
+<script defer src="gallery.js?v=c419b2cba6"></script>
 </head>
 <body id="top">
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -36,7 +38,7 @@
 <nav aria-label="Main">
 <button class="nav-toggle" type="button" aria-controls="sections" aria-expanded="false" hidden>Menu<svg class="icon" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
 <div id="sections">
-<a href="#work">Work</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a>
+<a href="#work">Work</a><a href="#models">Models</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a>
 </div>
 <a class="btn dark" href="#contact"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Contact</a>
 </nav>
@@ -48,7 +50,7 @@
 <p class="eyebrow">Business analytics &amp; actuarial science</p>
 <h1 translate="no" id="name">Hongyi He<span>.</span></h1>
 <p class="lede">I’m a master’s student in business analytics at the University of Illinois Urbana-Champaign. I study how insurers plan for extreme losses, how countries measure growth and how lenders spot credit risk.</p>
-<div class="actions"><a class="btn primary" href="#work"><svg class="icon" aria-hidden="true"><use href="#tiles"/></svg>View projects</a><a class="btn outline" href="https://github.com/hhhhyyyyyy21035"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a></div>
+<div class="actions"><a class="btn primary" href="#work"><svg class="icon" aria-hidden="true"><use href="#tiles"/></svg>View projects</a><a class="btn outline" href="#models"><svg class="icon" aria-hidden="true"><use href="#model-icon"/></svg>Models &amp; formulas</a></div>
 </div>
 </section>
 <section class="wrap section" id="work" aria-labelledby="worktitle">
@@ -58,6 +60,47 @@
 <div id="gallery"></div>
 <noscript>To use the interactive project gallery, please enable JavaScript.</noscript>
 </section>
+<section id="models" aria-labelledby="models-title"><div class="wrap section">
+<div class="model-head"><div><p class="eyebrow">Interactive examples</p><h2 id="models-title">Models &amp; formulas</h2></div>
+<p>Change an input to see what happens, or go straight to the math. The examples use simulated data. Each overview explains the original project.</p></div>
+<div class="study-list">
+  <article class="study-link">
+    <svg viewBox="0 0 70 42" width="70" height="42" fill="none" aria-hidden="true"><path d="M3 30H67" stroke-dasharray="3 5" opacity=".65"/><path d="m3 32 8-4 8 1 7-6 8-14 6 5 8 11 7 2 6-2 6 4"/><circle cx="34" cy="9" r="3"/></svg>
+    <h3>Extreme claims</h3>
+    <p>How quickly does a changing threshold pick up a surge in claims?</p>
+    <div><a href="#model-tail-risk" aria-haspopup="dialog" aria-label="Try model for Extreme claims">Try model <span aria-hidden="true">↗</span></a><a href="#formula-tail-risk" aria-haspopup="dialog" aria-label="Formulas for Extreme claims">Formulas</a></div>
+  </article>
+  <article class="study-link">
+    <svg viewBox="0 0 70 42" width="70" height="42" fill="none" aria-hidden="true"><path d="M5 34V26H13V34M17 34V14H25V34M29 34V6H37V34M41 34V19H49V34M53 34V27H61V34"/><path d="M2 35H67" opacity=".5"/></svg>
+    <h3>Annual losses</h3>
+    <p>How much should an insurer budget for its worst years?</p>
+    <div><a href="#model-insurance" aria-haspopup="dialog" aria-label="Try model for Annual losses">Try model <span aria-hidden="true">↗</span></a><a href="#formula-insurance" aria-haspopup="dialog" aria-label="Formulas for Annual losses">Formulas</a></div>
+  </article>
+  <article class="study-link">
+    <svg viewBox="0 0 70 42" width="70" height="42" fill="none" aria-hidden="true"><path d="M6 9H60M6 21H37M6 33H49"/><circle cx="60" cy="9" r="3"/><circle cx="37" cy="21" r="3"/><circle cx="49" cy="33" r="3"/></svg>
+    <h3>Green GDP</h3>
+    <p>Can a better environmental score hide worsening air quality?</p>
+    <div><a href="#model-green-gdp" aria-haspopup="dialog" aria-label="Try model for Green GDP">Try model <span aria-hidden="true">↗</span></a><a href="#formula-green-gdp" aria-haspopup="dialog" aria-label="Formulas for Green GDP">Formulas</a></div>
+  </article>
+  <article class="study-link">
+    <svg viewBox="0 0 70 42" width="70" height="42" fill="none" aria-hidden="true"><path d="M3 34C39 34 23 8 66 8"/><path d="M34 4V38" stroke-dasharray="3 4" opacity=".7"/><circle cx="34" cy="20" r="3"/></svg>
+    <h3>Credit alerts</h3>
+    <p>How many extra accounts need review to catch one more risk?</p>
+    <div><a href="#model-credit" aria-haspopup="dialog" aria-label="Try model for Credit alerts">Try model <span aria-hidden="true">↗</span></a><a href="#formula-credit" aria-haspopup="dialog" aria-label="Formulas for Credit alerts">Formulas</a></div>
+  </article>
+  <article class="study-link">
+    <svg viewBox="0 0 70 42" width="70" height="42" fill="none" aria-hidden="true"><path d="M1 21H68" opacity=".4"/><path d="M2 21Q10 -8 18 21T34 21T50 21T66 21"/><circle cx="34" cy="21" r="3"/></svg>
+    <h3>Fourier analysis</h3>
+    <p>What can two amounts reveal when their first digits match?</p>
+    <div><a href="#model-benford" aria-haspopup="dialog" aria-label="Try model for Fourier analysis">Try model <span aria-hidden="true">↗</span></a><a href="#formula-benford" aria-haspopup="dialog" aria-label="Formulas for Fourier analysis">Formulas</a></div>
+  </article>
+  <article class="study-link">
+    <svg viewBox="0 0 70 42" width="70" height="42" fill="none" aria-hidden="true"><path d="M4 6 64 35"/><circle cx="8" cy="14" r="2"/><circle cx="21" cy="7" r="2"/><circle cx="36" cy="28" r="2"/><circle cx="53" cy="21" r="2"/><circle cx="62" cy="28" r="2"/></svg>
+    <h3>Price and orders</h3>
+    <p>Does a discount still look effective after excluding promotions?</p>
+    <div><a href="#model-pricing" aria-haspopup="dialog" aria-label="Try model for Price and orders">Try model <span aria-hidden="true">↗</span></a><a href="#formula-pricing" aria-haspopup="dialog" aria-label="Formulas for Price and orders">Formulas</a></div>
+  </article>
+</div></div></section>
 <section id="research" aria-labelledby="research-title">
 <div class="wrap section">
 <h2 id="research-title">Research &amp; Publications</h2>
@@ -108,12 +151,13 @@
 </section>
 <section id="skills" aria-labelledby="skilltitle" class="wrap section skill-set">
 <div><p class="eyebrow">Methods &amp; tools</p><h2 id="skilltitle">Technical skills</h2>
-<p class="skill-lead">See how I use each method to answer a question. The four models use simulated or fictional examples.</p>
+<p class="skill-lead">See how I use each method to answer a question. All six interactive models use illustrative data.</p>
 <div class="languages"><h3>Languages and tools</h3>
 <ul><li>Python</li><li>SQL</li><li>Mathematica</li><li>Tableau</li></ul></div></div>
 <div class="skill-list">
+<a href="#model-tail-risk" aria-haspopup="dialog"><span><b>Tracking extreme claims over time</b>Rolling quantiles, LOESS and generalized Pareto tails</span><em>Dynamic threshold</em></a>
 <a href="#model-insurance" aria-haspopup="dialog"><span><b>Estimating losses in bad years</b>Monte Carlo simulation, extreme value theory, VaR and TVaR</span><em>Insurance model</em></a>
-<a href="#case-green-gdp" aria-haspopup="dialog"><span><b>Weighing the environmental costs of growth</b>Indicator weighting, clustering and sensitivity analysis</span><em>Green GDP</em></a>
+<a href="#model-green-gdp" aria-haspopup="dialog"><span><b>Weighing the environmental costs of growth</b>Indicator weighting, clustering and sensitivity analysis</span><em>Green GDP</em></a>
 <a href="#model-credit" aria-haspopup="dialog"><span><b>Deciding which accounts to review</b>Logistic regression, weight of evidence and ROC curves</span><em>Credit model</em></a>
 <a href="#model-pricing" aria-haspopup="dialog"><span><b>Measuring how orders change with prices</b>Regression, price elasticity and bootstrap intervals</span><em>Pricing model</em></a>
 <a href="#model-benford" aria-haspopup="dialog"><span><b>Spotting unusual patterns in filings</b>Benford’s law, Fourier analysis and hypothesis testing</span><em>Fourier model</em></a>
@@ -139,7 +183,7 @@
 <div class="wrap section">
 <h2>Get in touch</h2>
 <p>I welcome conversations about analytics roles, research and collaboration.</p>
-<div class="actions"><div class="email-row"><a class="email" href="mailto:hongyihe0602@163.com">hongyihe0602@163.com</a><button id="copy-email" type="button" aria-label="Copy email address"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span role="status">Copy</span></button></div><a class="btn" href="https://github.com/hhhhyyyyyy21035/Hongyi-He-Portfolio/issues"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub Issues</a></div>
+<div class="actions"><div class="email-row"><a class="email" href="mailto:hongyihe0602@163.com">hongyihe0602@163.com</a><button id="copy-email" type="button" aria-label="Copy email address"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span role="status">Copy</span></button></div><a class="btn" href="https://github.com/hhhhyyyyyy21035"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub profile</a><a class="btn" href="https://github.com/hhhhyyyyyy21035/Hongyi-He-Portfolio/issues"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub Issues</a></div>
 <div class="fine"><span translate="no">© 2026 Hongyi He</span><a href="#top">Back to top</a></div>
 </div>
 </footer>

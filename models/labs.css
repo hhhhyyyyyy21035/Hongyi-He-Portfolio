@@ -66,7 +66,9 @@
 .matrix td:not(:empty){font-size:1.15rem;font-weight:700;font-variant-numeric:tabular-nums;background:#e9f5f2;color:#075e54;border-radius:5px;padding:.6rem .35rem}
 .matrix td.error:not(:empty){color:#9e3d17;background:#ffeadf}
 .matrix p{margin-top:.6rem;font-size:.92rem}
-.phase-text h4{margin-top:0}
+.balance-demo+.dual-plot{margin-top:1rem}
+.phase-text h4{margin:0 0 .45rem;font-size:1.12rem}
+.phase-text p+p{margin-top:.65rem;color:var(--shade)}
 .phases .plotted{max-width:262px;margin:auto}
 .interpret{margin:1.15rem 0;padding:.9rem 1.15rem;background:#e7f3f0;border-left:3px solid #10786e;color:#164e4b}
 .interpret p:first-child{font-size:1.18rem;color:#083f39;line-height:1.4}
@@ -151,4 +153,41 @@
  .stats div+div{border-left:0}
  .switch span{font-size:.88rem;padding-inline:.48rem}
  .lab .end .btn{padding:.7rem .65rem}
+}
+
+/* Project, interactive model and formula views share one dialog. */
+.views .fx,.lab-tools span{font:italic 1.05rem Georgia,serif}
+.lab .lab-math{display:none}
+.lab.show-math .lab-math{display:block;margin-top:1.2rem}
+.lab.show-math :is(.interpret,.lab-inputs,.lab-result,.lab-tools){display:none}
+.lab-math h3{font:700 1.19rem/1.4 DM,Arial,sans-serif;letter-spacing:-.015em;margin-bottom:.55rem}
+.main-equation .equation{font-size:1.35rem;border:1px solid #d8e2f4;line-height:1.75;margin-bottom:.45rem}
+.technical{margin-top:1.1rem}
+.technical .stats{margin-top:.75rem}
+.technical .plot+p{margin-top:.84rem}
+.lab-tools{margin-top:.68rem}
+.lab-tools a,.math-return{display:inline-flex;align-items:center;gap:.6rem;min-height:2.7rem;color:var(--blue);font-weight:bold;font-size:.98rem}
+.lab-tools a:hover,.math-return:hover{text-decoration:underline;text-underline-offset:.25rem}
+.related-models{display:flex;gap:.48rem;flex-wrap:wrap;margin:.9rem 0}
+.related-models a{border-radius:8px;border:1px solid #ccdaee;line-height:1.25;padding:.6rem .88rem;font-size:.93rem;color:#314c72}
+.related-models a:hover{border-color:var(--blue)}
+.related-models a[aria-current=true]{background:#e6efff;color:#103eac;font-weight:bold;border-color:#b7cdf7}
+@media(max-width:650px){
+ .toolbar .views{gap:.88rem}
+ .toolbar .views a{font-size:.9rem;gap:.28rem}
+ .toolbar .views .fx{display:none}
+ .lab-math .main-equation .equation{font-size:1.14rem}
+ .related-models{gap:.3rem}
+ .related-models a{font-size:.85rem;padding:.65rem .55rem}
+}
+@media(max-width:415px){
+ .toolbar .views a .icon{display:none}
+ .toolbar .views{gap:.8rem}
+ .toolbar{padding-inline:4%}
+ .toolbar .views a{font-size:.9rem}
+}
+@media(max-width:350px){
+ .toolbar .views{gap:.58rem}
+ .toolbar .views a{font-size:.84rem}
+ .related-models a{font-size:.82rem;padding:.62rem .39rem}
 }
