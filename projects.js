@@ -2,6 +2,45 @@
 // inputs are identified in the relevant case study.
 const work = [
 {
+ id:'insurance',category:'Risk & finance',field:'Actuarial science',title:'Insurance tail risk',
+ summary:'What happens beyond the loss threshold? Compare two portfolios with the same value at risk.',
+ context:'Independent undergraduate thesis · XJTLU',methods:'Monte Carlo, extreme value theory, portfolio optimization',
+ question:'Can two insurers face the same cutoff but different capital needs?',
+ intro:'A loss threshold tells an insurer how often it might be exceeded. To plan for a difficult year, the insurer also needs to know how large losses could be once they cross that threshold.',
+ contribution:'I reviewed the literature, processed claims, simulated loss distributions, and compared value at risk (VaR) with tail value at risk (TVaR). I used a threshold that varied over time with extreme value theory to study changing exposure, then explored how an insurer could allocate capital across a portfolio.',
+ exhibit:'Stress the largest loss',
+ chart:'insurance',note:'Illustrative portfolios of 100 equally likely losses each, in thousands of dollars. These are teaching examples, separate from the thesis data.',
+ conclusion:'Both portfolios have the same 95 smallest losses, with the 95th at $100,000. Changing just the largest loss leaves 95% VaR fixed. TVaR moves because it averages the five largest losses. That is why I consider both measures when comparing capital needs.',
+ limit:'Very high thresholds leave few extreme observations for estimation. Lower thresholds bring more ordinary claims into the tail model. The choice of threshold affects the estimate.',
+ source:'Hongyi He, Application of Risk Measurement and Risk Management to Insurance Companies, BSc final-year project, Xi’an Jiaotong-Liverpool University, 2025.'
+},
+{
+ id:'credit',category:'Risk & finance',field:'Credit risk',title:'Credit early warnings',
+ summary:'A hands-on look at the trade-off between missing a risky account and sending too many alerts.',
+ context:'Financial leasing internship',methods:'ROC, KS statistic, cost-sensitive thresholds',
+ question:'Which accounts should a credit team review first?',
+ intro:'A review team has limited time. A low alert threshold can send many healthy accounts to the queue, but a high threshold may leave a serious risk unnoticed.',
+ contribution:'During my financial leasing internship, I worked on a credit early-warning model. I considered credit histories, industry sentiment, and behavioral signals. I compared how well the scores separated cases using ROC and KS statistics, then considered the cost of missed risks when setting review priorities.',
+ exhibit:'Set the review threshold',
+ chart:'credit',note:'Illustrative scores for 12 fictional accounts, including four higher-risk cases. The example contains no client data or internal thresholds.',
+ conclusion:'I used the trade-off to think about tiers of action. High-risk cases warrant a prompt review. Accounts close to the cutoff can be monitored for changes instead of entering the same queue.',
+ limit:'The demonstration shows how a cutoff works. A real review policy needs out-of-sample validation, current data, and an estimate of how much each error costs.',
+ source:'My internship experience in financial leasing. All scores and thresholds in the example are illustrative.'
+},
+{
+ id:'coffee',category:'Risk & finance',field:'Financial markets',title:'Starbucks volatility',
+ summary:'Starbucks shares grew more volatile after two CEO returns. So did the broader market.',
+ context:'Individual time series study',methods:'Mathematica, Python, block bootstrap',
+ question:'Did Starbucks become calmer when Howard Schultz returned?',
+ intro:'I measured how much Starbucks shares moved around five CEO transitions. To put each swing in perspective, I calculated the same measure for the S&P 500 over exactly the same trading days.',
+ contribution:'I used 60 common daily log returns before and after each transition, excluding the event day. I annualized the sample standard deviation by multiplying it by the square root of 252. A block bootstrap helped me assess uncertainty while preserving short runs of consecutive observations.',
+ exhibit:'Annualized volatility before and after',
+ chart:'coffee',note:'Percent per year, calculated from daily log price returns. Choose a transition to compare the stock with the index.',
+ conclusion:'Volatility rose for both Starbucks and the index after the 2008 and 2022 returns. Across all five transitions, each 99% bootstrap interval for the relative change contained 1. I could not isolate a clear leadership effect.',
+ limit:'The analysis uses event windows. Broader market moves and other company news can also affect those windows.',
+ source:'Wolfram FinancialData for Starbucks and the S&P 500. I used Mathematica for the original analysis and a ChatGPT-assisted Python extension for the uncertainty checks.'
+},
+{
  id:'housing', category:'Analytics', field:'Real estate', title:'College-town home sales',
  summary:'How missing dates change what 35,442 home sales can tell a buyer about time on the market.',
  context:'Individual project · BDI 475', methods:'SQL, Python, JavaScript',
@@ -43,32 +82,6 @@ const work = [
  source:'Team 09 with Hwee Hong Chia and Jaqueline Chavez Ruiz. Sources include CMS Hospital General Information, CDC PLACES, HRSA Area Health Resources Files, and Census SAHIE.'
 },
 {
- id:'insurance',category:'Risk & finance',field:'Actuarial science',title:'Insurance tail risk',
- summary:'What happens beyond the loss threshold? Compare two portfolios with the same value at risk.',
- context:'Independent undergraduate thesis · XJTLU',methods:'Monte Carlo, extreme value theory, portfolio optimization',
- question:'Can two insurers face the same cutoff but different capital needs?',
- intro:'A loss threshold tells an insurer how often it might be exceeded. To plan for a difficult year, the insurer also needs to know how large losses could be once they cross that threshold.',
- contribution:'I reviewed the literature, processed claims, simulated loss distributions, and compared value at risk (VaR) with tail value at risk (TVaR). I used a threshold that varied over time with extreme value theory to study changing exposure, then explored how an insurer could allocate capital across a portfolio.',
- exhibit:'Stress the largest loss',
- chart:'insurance',note:'Illustrative portfolios of 100 equally likely losses each, in thousands of dollars. These are teaching examples, separate from the thesis data.',
- conclusion:'Both portfolios have the same 95 smallest losses, with the 95th at $100,000. Changing just the largest loss leaves 95% VaR fixed. TVaR moves because it averages the five largest losses. That is why I consider both measures when comparing capital needs.',
- limit:'Very high thresholds leave few extreme observations for estimation. Lower thresholds bring more ordinary claims into the tail model. The choice of threshold affects the estimate.',
- source:'Hongyi He, Application of Risk Measurement and Risk Management to Insurance Companies, BSc final-year project, Xi’an Jiaotong-Liverpool University, 2025.'
-},
-{
- id:'credit',category:'Risk & finance',field:'Credit risk',title:'Credit early warnings',
- summary:'A hands-on look at the trade-off between missing a risky account and sending too many alerts.',
- context:'Financial leasing internship',methods:'ROC, KS statistic, cost-sensitive thresholds',
- question:'Which accounts should a credit team review first?',
- intro:'A review team has limited time. A low alert threshold can send many healthy accounts to the queue, but a high threshold may leave a serious risk unnoticed.',
- contribution:'During my financial leasing internship, I worked on a credit early-warning model. I considered credit histories, industry sentiment, and behavioral signals. I compared how well the scores separated cases using ROC and KS statistics, then considered the cost of missed risks when setting review priorities.',
- exhibit:'Set the review threshold',
- chart:'credit',note:'Illustrative scores for 12 fictional accounts, including four higher-risk cases. The example contains no client data or internal thresholds.',
- conclusion:'I used the trade-off to think about tiers of action. High-risk cases warrant a prompt review. Accounts close to the cutoff can be monitored for changes instead of entering the same queue.',
- limit:'The demonstration shows how a cutoff works. A real review policy needs out-of-sample validation, current data, and an estimate of how much each error costs.',
- source:'My internship experience in financial leasing. All scores and thresholds in the example are illustrative.'
-},
-{
  id:'pricing',category:'Analytics',field:'Retail pricing',title:'Grocery price gaps',
  summary:'How to compare two different pack sizes and decide when there is enough evidence to recommend a price change.',
  context:'Team 2 · Business practicum',methods:'Python, matched products, elasticity analysis',
@@ -80,19 +93,6 @@ const work = [
  conclusion:'For each pair I divided the difference in unit prices by the national brand’s unit price. I kept that comparison separate from demand estimation. Too few eligible price changes in fish meant I could not support a reliable own-price estimate for the category.',
  limit:'A store can stock up ahead of a promotion. Orders then rise even if shoppers buy the same amount. I would check promotion dates and shopper sales before recommending a change.',
  source:'Team 2 retail pricing practicum. I worked on fish comparisons and presented the team’s own-price analysis. Partner data and product identifiers are omitted.'
-},
-{
- id:'coffee',category:'Risk & finance',field:'Financial markets',title:'Starbucks volatility',
- summary:'Starbucks shares grew more volatile after two CEO returns. So did the broader market.',
- context:'Individual time series study',methods:'Mathematica, Python, block bootstrap',
- question:'Did Starbucks become calmer when Howard Schultz returned?',
- intro:'I measured how much Starbucks shares moved around five CEO transitions. To put each swing in perspective, I calculated the same measure for the S&P 500 over exactly the same trading days.',
- contribution:'I used 60 common daily log returns before and after each transition, excluding the event day. I annualized the sample standard deviation by multiplying it by the square root of 252. A block bootstrap helped me assess uncertainty while preserving short runs of consecutive observations.',
- exhibit:'Annualized volatility before and after',
- chart:'coffee',note:'Percent per year, calculated from daily log price returns. Choose a transition to compare the stock with the index.',
- conclusion:'Volatility rose for both Starbucks and the index after the 2008 and 2022 returns. Across all five transitions, each 99% bootstrap interval for the relative change contained 1. I could not isolate a clear leadership effect.',
- limit:'The analysis uses event windows. Broader market moves and other company news can also affect those windows.',
- source:'Wolfram FinancialData for Starbucks and the S&P 500. I used Mathematica for the original analysis and a ChatGPT-assisted Python extension for the uncertainty checks.'
 },
 {
  id:'campus',category:'Venture',field:'Entrepreneurship',title:'Campus student services',

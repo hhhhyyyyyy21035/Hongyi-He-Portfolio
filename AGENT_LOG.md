@@ -24,6 +24,10 @@ Codex drafted the English summaries, checked figures against project materials, 
 | Testing and revision | Opened all eight projects, tested four filters, changed all five interactive exhibits, and checked narrow layouts down to 320 CSS pixels. Increased mobile spacing, corrected percentage rounding, and added a visible baseline to the insurance comparison. |
 | Publication | Verified the GitHub Pages address in the repository About section and opened the public portfolio and linked sources. Refined the introduction for browsers using translation. |
 
+## Homepage review
+
+After the first version was published, Hongyi chose to feature insurance research, the credit early-warning model, and market volatility. Codex moved these three cases into the first row and aligned the filter sequence, next-project navigation, and repository index. Existing links to individual studies stay the same.
+
 ## Source and privacy decisions
 
 - Campus Comps uses the public project’s methodology notes and links to its original site.
