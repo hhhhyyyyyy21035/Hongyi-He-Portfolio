@@ -11,7 +11,7 @@ const work = [
  chart:'tail-risk',note:'The chart tracks the average of the largest 1% of monthly maximum claims. Choose a month to compare the two estimates in simulated loss units.',
  detail:'I smoothed a rolling cutoff with LOESS and fitted a generalized Pareto distribution to claims above it. The chart shows 99% tail value at risk (TVaR) for months 110–115. The fixed model uses one cutoff for the full sample.',
  limit:'The gap measures how much the estimates differ. The simulation does not establish which estimate is more accurate. When too few claims crossed the cutoff, I left the estimate out of the longer series.',
- source:'Hongyi He, Application of Risk Measurement and Risk Management to Insurance Companies, BSc final-year project, Xi’an Jiaotong-Liverpool University, 2025. Table 4.6, pp. 40–41.'
+ source:'<span translate="no">Hongyi He</span>, Application of Risk Measurement and Risk Management to Insurance Companies, BSc final-year project, Xi’an Jiaotong-Liverpool University, 2025. Table 4.6, pp. 40–41.'
 },
 {
  id:'green-gdp',category:'Analytics',field:'Economic modeling · MCM/ICM',title:'Green GDP and growth',
