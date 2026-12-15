@@ -67,6 +67,7 @@ function overview(p){
     <div class="case-copy">
       <p class="case-answer">${p.answer}</p>
       <h3>My role</h3><p>${p.contribution}</p>
+      ${p.process?`<ol class="case-process">${p.process.map(([step,body])=>`<li><b>${step}</b><p>${body}</p></li>`).join('')}</ol>`:''}
       ${Labs.available(p.id)?`<button class="model-link" type="button" data-switch="model">${glyph}${actions[p.id]}</button>`:''}
       <figure><h3>${p.exhibit}</h3><figcaption>${p.note}</figcaption><div class="exhibit"></div></figure>
       ${p.id==='insurance'?`<details class="notes">

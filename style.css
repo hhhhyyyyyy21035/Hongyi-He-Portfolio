@@ -290,3 +290,16 @@ aside{border-top:1px solid var(--line);padding:1.45rem 0 1.8rem;margin-top:2rem;
  .tail-key span:before{width:.95rem}
  .month-result{font-size:.95rem}
 }
+
+/* The internship and practicum describe the workflow before the practice data. */
+.case-process{list-style:none;counter-reset:step;display:grid;grid-template-columns:repeat(3,1fr);padding:0;gap:1.2rem;margin:1.5rem 0 .75rem}
+.case-process li{border-top:1px solid #adc3e1;padding-top:.72rem;counter-increment:step}
+.case-process b{display:block;font-size:1.01rem;line-height:1.35}
+.case-process b:before{content:counter(step,decimal-leading-zero);color:var(--blue);display:block;margin-bottom:.4rem;font:700 .84rem var(--mono)}
+.case-process p{font-size:.97rem;line-height:1.48}
+@media(max-width:720px){
+ .case-process{grid-template-columns:1fr;gap:.7rem}
+ .case-process li{padding-left:2rem;position:relative}
+ .case-process b:before{position:absolute;top:.88rem;left:0}
+ .case-process li p{margin-top:.22rem}
+}
