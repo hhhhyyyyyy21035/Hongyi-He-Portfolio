@@ -42,8 +42,8 @@ function drawExhibit(id,host) {
  }
  if(id==='insurance'){
    slider('Largest loss',200,1000,25,550,x=>'$'+num(x*1000),x=>
-    bars([['95% VaR',100],['95% TVaR',(110+125+145+170+x)/5]],310,v=>'$'+num(v*1000))+
-    '<p class="math">The five worst losses in $1,000s are 110, 125, 145, 170 and '+x+'. Their mean is '+(550+x)/5+'. The 95th sorted loss stays at 100.</p>'
+    bars([['95% VaR · Both portfolios',100],['95% TVaR · Baseline',150],['95% TVaR · Adjusted',(110+125+145+170+x)/5]],310,v=>'$'+num(v*1000))+
+    '<p class="math">The baseline’s five largest losses are $110k, $125k, $145k, $170k and $200k. Replace the last with $'+num(x*1000)+' and the average becomes $'+num((550+x)*200)+'.</p>'
    )
  }
  if(id==='credit'){
@@ -57,9 +57,9 @@ function drawExhibit(id,host) {
  if(id==='pricing'){
    slider('Store brand pack size',3,8,1,5,x=>x+' oz',x=>{
      const own=1.8/x,national=2.4/6;
-     const d=100*(national-own)/national;
-     return bars([['Store brand',own,'$1.80 for '+x+' oz'],['National brand',national,'$2.40 for 6 oz']],.6,v=>'$'+fix(v)+'/oz')+
-       '<p class="math">The store brand costs 25% less per can and '+Math.abs(d).toFixed(1)+'% '+(d>0?'less':'more')+' per ounce.</p>'
+     const d=(40*x-180)*100/(40*x);
+     return bars([['Store brand',own,'$1.80 for '+x+' oz'],['National brand',national,'$2.40 for 6 oz']],.6,v=>'$'+v.toFixed(3)+'/oz')+
+       '<p class="math">The store brand costs 25% less per can and '+(Math.round(Math.abs(d)*10)/10).toFixed(1)+'% '+(d>0?'less':'more')+' per ounce.</p>'
    })
  }
  if(id==='coffee'){
