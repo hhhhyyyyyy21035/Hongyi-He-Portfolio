@@ -7,7 +7,7 @@ const originalTitle=document.title;
 let selected='All', current=null, opener=null, refreshLab=null;
 const matches=p=>selected==='All'||selected===p.category;
 const actions={
- insurance:'Simulate a bad year',credit:'Try a different cutoff',
+ insurance:'Simulate insurance losses',credit:'Adjust the review threshold',
  pricing:'Compare orders with and without promotions',benford:'See what first digits miss'
 };
 const glyph='<svg class="icon" aria-hidden="true"><use href="#model-icon"/></svg>';

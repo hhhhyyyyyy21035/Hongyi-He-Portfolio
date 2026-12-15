@@ -10,7 +10,7 @@ const Labs=(()=>{
  const choice=(name,label,items,chosen)=>`<fieldset class="switch"><legend>${label}</legend><div>${items.map(([v,t])=>`<label><input type="radio" name="${name}" value="${v}" ${v===chosen?'checked':''}><span>${t}</span></label>`).join('')}</div></fieldset>`;
  const equation=t=>`<div class="equation" translate="no">${t}</div>`;
  const answer=(headline,detail)=>`<p>${headline}</p><p>${detail}</p>`;
- const bar=(label,n,total,color)=>`<div class="row"><div class="labels"><span>${label}</span><b>${n} of ${total}</b></div>
+ const bar=(label,n,total,color)=>`<div class="row"><div class="labels"><span>${label}</span><b translate="no">${n} / ${total}</b></div>
    <div class="track" aria-hidden="true"><i style="width:${100*n/total}%;background:${color}"></i></div></div>`;
  const more=(name,details)=>`<details class="notes"><summary>${name}</summary><div>${details}</div></details>`;
  // Move right to make large claims more likely. The model uses Pareto shape.
@@ -46,18 +46,18 @@ const Labs=(()=>{
  };
  function thresholdChange(cut,s,base,lower,alternative){
    const difference=(a,b)=>a.tp+a.fp-b.tp-b.fp;
-   if(cut===50)return `Lowering the cutoff to ${alternative} catches ${lower.tp-base.tp===1?'one more high-risk case':(lower.tp-base.tp)+' more high-risk cases'} and adds ${difference(lower,base)} reviews.`;
+   if(cut===50)return `Lowering the threshold to ${alternative} adds ${difference(lower,base)} reviews and identifies ${lower.tp-base.tp===1?'one more high-risk account':(lower.tp-base.tp)+' more high-risk accounts'}.`;
    const reviews=difference(s,base), found=s.tp-base.tp;
-   if(!reviews)return 'The same accounts qualify for review as at a cutoff of 50.';
+   if(!reviews)return 'The same accounts qualify for review as at a review threshold of 50.';
    const n=Math.abs(reviews),m=Math.abs(found);
    const time=`${n} ${reviews>0?'extra':'fewer'} ${n===1?'review':'reviews'}`;
-   const cases=m?`${m} ${found>0?'more':'fewer'} high-risk ${m===1?'case':'cases'}`:'the same high-risk cases';
-   return `Compared with a cutoff of 50, the team does ${time} and catches ${cases}.`;
+   const accounts=m?`${m} ${found>0?'more':'fewer'} high-risk ${m===1?'account':'accounts'}`:'the same high-risk accounts';
+   return `Compared with a review threshold of 50, the team conducts ${time} and identifies ${accounts}.`;
  }
  const credit={
-   title:'How many risky accounts get flagged?',
+   title:'How many risky accounts get reviewed?',
    source:'Credit alerts · Fictional accounts',
-   controls:choice('dataset','Accounts to check',[[1,'300 accounts'],[0,'12 accounts']],1)+range('cut','Flag scores at or above',0,100,1,50),
+   controls:choice('dataset','Accounts to check',[[1,'300 accounts'],[0,'12 accounts']],1)+range('cut','Minimum score for review',0,100,1,50),
    methods:'How I tested the credit scores',
    render({dataset,cut}){
       const train=CreditModel.training(), rows=dataset?train.scores:CreditModel.small;
@@ -67,16 +67,16 @@ const Labs=(()=>{
       const delta=thresholdChange(cut,s,base,lower,dataset?40:30);
       const count=s.tp+s.fp;
       return {
-       takeaway:answer(`At a cutoff of ${cut}, the team reviews <b>${count} ${count===1?'account':'accounts'}</b> and catches <b>${s.tp} of ${s.tp+s.fn}</b> high-risk cases.`,delta),
-       visual:`<div class="plot credit-bars">${bar('High-risk accounts caught',s.tp,s.tp+s.fn,'#10776e')}${bar('Other accounts flagged',s.fp,s.fp+s.tn,'#c34a1f')}
-         <p>${s.fn} high-risk ${s.fn===1?'account slips':'accounts slip'} through. The team investigates ${s.fp} false ${s.fp===1?'alarm':'alarms'}.</p></div>`,
+       takeaway:answer(`With a review threshold of ${cut}, the team checks <b>${count} ${count===1?'account':'accounts'}</b>. It identifies <b>${s.tp} of the ${s.tp+s.fn} high-risk accounts</b>.`,delta),
+       visual:`<div class="plot credit-bars">${bar('High-risk accounts identified',s.tp,s.tp+s.fn,'#10776e')}${bar('Other accounts under review',s.fp,s.fp+s.tn,'#c34a1f')}
+         <p>The team misses ${s.fn} high-risk ${s.fn===1?'account':'accounts'} and investigates ${s.fp} false ${s.fp===1?'alarm':'alarms'}.</p></div>`,
        technical:numbers(['ROC AUC',curve.auc.toFixed(3)],['KS statistic',curve.ks.toFixed(3)],['Sent for review',count+' / '+rows.length])+
        `<div class="dual-plot"><div class="roc">${Plots.roc(curve,s)}</div><div class="matrix"><table><caption>Confusion matrix</caption>
        <thead><tr><td></td><th scope="col">High risk</th><th scope="col">Other</th></tr></thead>
        <tbody><tr><th scope="row">Flagged</th><td>${s.tp}</td><td class="error">${s.fp}</td></tr>
        <tr><th scope="row">Unflagged</th><td class="error">${s.fn}</td><td>${s.tn}</td></tr></tbody></table>
        <p>The orange point marks the current cutoff. The two orange cells show false alarms and missed cases.</p></div></div>`+
-       `<p>The team catches ${pct(s.tpr)} of high-risk accounts and flags ${pct(s.fpr)} of other accounts. The right cutoff depends on how much each missed case costs and how much review time the team has.</p>`+
+       `<p>The team identifies ${pct(s.tpr)} of high-risk accounts and flags ${pct(s.fpr)} of other accounts. The right cutoff depends on how much each missed case costs and how much review time the team has.</p>`+
        `<h4>What stays fixed?</h4><p>The ROC curve compares the true and false positive rates across all cutoffs. AUC summarizes the ranking across those cutoffs. KS is the largest absolute gap between the two rates, <b>${pct(curve.ks)}</b> here. Moving the point changes the decision and leaves both statistics fixed.</p>`+
        (dataset?`<h4>Fitting the logistic model</h4>
        <p>Two fictional inputs describe past arrears and credit utilization. I grouped each into four bands and converted them to weights of evidence (WOE) using the training data. A logistic regression then estimates the probability of a high-risk label.</p>`+

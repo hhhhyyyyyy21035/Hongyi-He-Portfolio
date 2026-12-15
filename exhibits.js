@@ -1,7 +1,7 @@
 // Plain HTML charts retain labels, counts and units at every viewport width.
 function bars(rows,maximum,format=x=>x) {
  return '<div class="bars">'+rows.map(([key,value,meta],i)=>
-  '<div class="row"><div class="labels"><span>'+key+(meta?' <small>'+meta+'</small>':'')+'</span><b>'+format(value)+'</b></div><div class="track" aria-hidden="true"><i style="width:'+(100*value/maximum)+'%"></i></div></div>'
+  '<div class="row"><div class="labels"><span>'+key+(meta?' <small>'+meta+'</small>':'')+'</span><b translate="no">'+format(value)+'</b></div><div class="track" aria-hidden="true"><i style="width:'+(100*value/maximum)+'%"></i></div></div>'
  ).join('')+'</div>'
 }
 function drawExhibit(id,host) {
@@ -48,10 +48,10 @@ function drawExhibit(id,host) {
  }
  if(id==='credit'){
    const scores=[9,14,18,27,33,40,49,55,61,73,82,93], risks=[33,55,73,93];
-   slider('Flag scores at or above',5,95,5,50,String,x=>{
+   slider('Minimum score for review',5,95,5,50,String,x=>{
      const queue=scores.filter(s=>s>=x), caught=risks.filter(s=>s>=x);
      return '<div class="scoreline" aria-label="Example scores. A star indicates a higher-risk case.">'+scores.map(s=>'<span class="'+(s>=x?'on':'')+'">'+s+(risks.includes(s)?'<sup>★</sup>':'')+'</span>').join('')+'</div><p class="key">Blue indicates a review. A star marks a higher-risk case.</p>'+
-      bars([['Accounts sent for review',queue.length],['Higher-risk cases missed',4-caught.length],['False alarms',queue.length-caught.length]],scores.length)
+      bars([['Accounts sent for review',queue.length],['High-risk accounts missed',4-caught.length],['False alarms',queue.length-caught.length]],scores.length)
    })
  }
  if(id==='pricing'){

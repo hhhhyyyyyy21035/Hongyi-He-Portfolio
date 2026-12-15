@@ -18,12 +18,12 @@ const work = [
  summary:'I tested how many extra accounts a credit team would have to review to catch more risks.',
  context:'Financial leasing internship',methods:'Credit scoring, ROC curves, KS statistic, alert thresholds',
  question:'Which accounts should a credit team review first?',
- answer:'I’d review the highest scores first and monitor accounts near the cutoff. Lowering the cutoff catches more risky accounts but also creates more false alarms.',
+ answer:'I’d review the highest scores first and monitor accounts near the review threshold. Lowering that threshold identifies more risky accounts but also creates more false alarms.',
  contribution:'I worked on an early-warning model using credit histories, industry trends and customer behavior. I checked how well the scores separated high-risk accounts from the rest.',
  exhibit:'Who gets an alert?',
- chart:'credit',note:'These 12 fictional accounts include four high-risk cases. Lower the cutoff to see who joins the review queue.',
+ chart:'credit',note:'These 12 fictional accounts include four high-risk cases. Lower the minimum score to see who joins the review queue.',
  detail:'I used ROC curves and the KS statistic to check how well credit scores separated higher-risk accounts from the rest. I then considered how much a missed case could cost compared with the work of investigating a false alarm.',
- limit:'A lender would need to test the policy on newer accounts and estimate the cost of both errors before choosing a cutoff.',
+ limit:'A lender would need to test the policy on newer accounts and estimate the cost of both errors before choosing a review threshold.',
  source:'My internship in financial leasing. The examples use fictional scores and thresholds to protect client information.'
 },
 {
@@ -94,7 +94,7 @@ const work = [
  source:'Team 2 retail pricing practicum. I worked on fish comparisons and presented the team’s own-price analysis. Partner data and product identifiers are omitted.'
 },
 {
- id:'campus',category:'Venture',field:'Entrepreneurship',title:'Campus support network',
+ id:'campus',category:'Startup',field:'Entrepreneurship',title:'Campus support network',
  summary:'I led a team of more than ten people connecting students with tutors, IELTS preparation and mental health resources.',
  context:'University venture · Team lead',methods:'Service design, partnerships, operations',
  question:'How could students find the right kind of help?',
