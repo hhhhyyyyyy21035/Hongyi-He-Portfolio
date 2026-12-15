@@ -46,13 +46,13 @@ const Labs=(()=>{
  };
  function thresholdChange(cut,s,base,lower,alternative){
    const difference=(a,b)=>a.tp+a.fp-b.tp-b.fp;
-   if(cut===50)return `Lowering the threshold to ${alternative} adds ${difference(lower,base)} reviews and identifies ${lower.tp-base.tp===1?'one more high-risk account':(lower.tp-base.tp)+' more high-risk accounts'}.`;
+   if(cut===50)return `Lowering the minimum score to ${alternative} points adds ${difference(lower,base)} accounts to the review queue, including ${lower.tp-base.tp===1?'one high-risk account':(lower.tp-base.tp)+' high-risk accounts'}.`;
    const reviews=difference(s,base), found=s.tp-base.tp;
-   if(!reviews)return 'The same accounts qualify for review as at a review threshold of 50.';
+   if(!reviews)return 'The review list is the same as it was at 50 points.';
    const n=Math.abs(reviews),m=Math.abs(found);
    const time=`${n} ${reviews>0?'extra':'fewer'} ${n===1?'review':'reviews'}`;
    const accounts=m?`${m} ${found>0?'more':'fewer'} high-risk ${m===1?'account':'accounts'}`:'the same high-risk accounts';
-   return `Compared with a review threshold of 50, the team conducts ${time} and identifies ${accounts}.`;
+   return `Compared with a minimum score of 50 points, the team conducts ${time} and identifies ${accounts}.`;
  }
  const credit={
    title:'How many risky accounts get reviewed?',
@@ -67,7 +67,7 @@ const Labs=(()=>{
       const delta=thresholdChange(cut,s,base,lower,dataset?40:30);
       const count=s.tp+s.fp;
       return {
-       takeaway:answer(`With a review threshold of ${cut}, the team checks <b>${count} ${count===1?'account':'accounts'}</b>. It identifies <b>${s.tp} of the ${s.tp+s.fn} high-risk accounts</b>.`,delta),
+       takeaway:answer(`The team reviews <b>${count} ${count===1?'account':'accounts'}</b> with risk scores of ${cut} points or higher. That covers <b>${s.tp} of the ${s.tp+s.fn} high-risk accounts</b>.`,delta),
        visual:`<div class="plot credit-bars">${bar('High-risk accounts identified',s.tp,s.tp+s.fn,'#10776e')}${bar('Other accounts under review',s.fp,s.fp+s.tn,'#c34a1f')}
          <p>The team misses ${s.fn} high-risk ${s.fn===1?'account':'accounts'} and investigates ${s.fp} false ${s.fp===1?'alarm':'alarms'}.</p></div>`,
        technical:numbers(['ROC AUC',curve.auc.toFixed(3)],['KS statistic',curve.ks.toFixed(3)],['Sent for review',count+' / '+rows.length])+
