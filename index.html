@@ -9,13 +9,21 @@
 <link rel="icon" href="art/mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/Fraunces_400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="style.css?v=10cad4ebba">
+<link rel="stylesheet" href="models/labs.css?v=1a7c618d4b">
 <script defer src="terrain.js?v=7ea6474e9a"></script>
-<script defer src="projects.js?v=8b4923de59"></script>
+<script defer src="projects.js?v=bc21c1522e"></script>
 <script defer src="exhibits.js?v=2dc25e46e7"></script>
-<script defer src="gallery.js?v=ba893864f7"></script>
+<script defer src="models/insurance-model.js?v=c440ca0f90"></script>
+<script defer src="models/credit-model.js?v=ac7a3faeaa"></script>
+<script defer src="models/pricing-model.js?v=f3c9ef4b6f"></script>
+<script defer src="models/fourier-model.js?v=1fc0c34631"></script>
+<script defer src="models/plots.js?v=8179d609c6"></script>
+<script defer src="models/labs.js?v=0574d4bb42"></script>
+<script defer src="gallery.js?v=b561270f3f"></script>
 </head>
 <body id="top">
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="model-icon" viewBox="0 0 24 24"><path d="M2.5 4v16h19M5.5 15l5-6 4 3 6-8.5"/><circle cx="10.5" cy="9" r="1.6" fill="currentColor"/><circle cx="14.5" cy="12" r="1.6" fill="currentColor"/></symbol>
 <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
 <symbol id="github" viewBox="0 0 24 24"><path d="M9 21.5v-3c-3 .9-3.5-1.1-3.5-1.1-.6-1.5-1.5-1.8-1.5-1.8m11 5.9v-3.4c0-1.2-.4-1.9-.9-2.3 3-.3 6.1-1.5 6.1-6a4.6 4.6 0 0 0-1.3-3.2c.2-1.1.2-2-.2-3.4-1.8-.1-3.1.8-3.9 1.3a13.4 13.4 0 0 0-5.6 0c-.9-.6-2.2-1.4-3.9-1.3a6 6 0 0 0-.2 3.4 4.6 4.6 0 0 0-1.3 3.2c0 4.5 3 5.7 6.1 6-.6.6-.9 1.4-.9 2.4"/></symbol>
 <symbol id="tiles" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/></symbol>
@@ -24,8 +32,8 @@
 </svg>
 <a class="skip" href="#work">Skip to work</a>
 <header><div class="wrap nav">
-<a class="brand" translate="no" href="#top" aria-label="Hongyi He, home"><img width="42" height="36" src="art/mark.svg" alt="">Hongyi He</a>
-<nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a class="btn dark" href="#contact"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Contact</a></nav>
+<a class="brand" translate="no" href="#top" aria-label="Hongyi He, home"><img width="42" height="36" src="art/mark.svg" alt=""><span>Hongyi He</span></a>
+<nav aria-label="Main"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#about">About</a><a class="btn dark" href="#contact"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Contact</a></nav>
 </div></header>
 <main>
 <section class="hero" aria-labelledby="name">
@@ -44,6 +52,21 @@
 <div id="gallery"></div>
 <noscript>To use the interactive project gallery, please enable JavaScript.</noscript>
 </section>
+<section id="skills" aria-labelledby="skilltitle" class="wrap section skill-set">
+<div><p class="eyebrow">Methods &amp; tools</p><h2 id="skilltitle">Technical skills</h2>
+<p class="skill-lead">Explore the models behind my work. Change a key assumption and see how it affects the decision.</p>
+<div class="languages"><h3>Programming</h3>
+<ul><li>Python</li><li>SQL</li><li>Mathematica</li></ul></div></div>
+<div class="skill-list">
+<a href="#model-insurance" aria-haspopup="dialog"><span><b>Actuarial modeling</b>Monte Carlo simulation, maximum likelihood, VaR, TVaR, extreme value theory, and capital allocation</span><em>Insurance model</em></a>
+<a href="#model-credit" aria-haspopup="dialog"><span><b>Machine learning for credit risk</b>Logistic regression, weight of evidence, ROC, AUC, and KS</span><em>Credit model</em></a>
+<a href="#model-pricing" aria-haspopup="dialog"><span><b>Statistical modeling</b>Regression, elasticity, and bootstrap confidence intervals</span><em>Pricing model</em></a>
+<a href="#model-benford" aria-haspopup="dialog"><span><b>Audit analytics</b>Hypothesis testing, Fourier analysis, and multiple comparisons</span><em>Fourier model</em></a>
+<a href="#case-coffee" aria-haspopup="dialog"><span><b>Quantitative finance</b>Time series, volatility, event studies, and block bootstrap</span><em>Market study</em></a>
+<a href="#case-hospital" aria-haspopup="dialog"><span><b>Data engineering</b>SQL, BigQuery, DuckDB, and data validation</span><em>Hospital data</em></a>
+<a href="#case-housing" aria-haspopup="dialog"><span><b>Visualization</b>Interactive dashboards and charts in JavaScript and Tableau</span><em>Housing dashboard</em></a>
+</div>
+</section>
 <section id="about">
 <div class="wrap section about-layout">
 <div><p class="eyebrow">Background</p><h2>About me</h2></div>
@@ -55,7 +78,7 @@
 </section>
 </main>
 <dialog id="study" aria-labelledby="case-title">
-<div class="toolbar"><span>Project details</span><button type="button" class="dismiss" data-dismiss aria-label="Close project"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
+<div class="toolbar"><div class="views">Project details</div><button type="button" class="dismiss" data-dismiss aria-label="Close project"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
 <div id="study-body"></div></dialog>
 <footer id="contact">
 <div class="wrap section">

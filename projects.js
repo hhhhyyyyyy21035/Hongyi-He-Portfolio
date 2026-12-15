@@ -3,20 +3,20 @@
 const work = [
 {
  id:'insurance',category:'Risk & finance',field:'Actuarial science',title:'Insurance tail risk',
- summary:'What happens beyond the loss threshold? Compare two portfolios with the same value at risk.',
+ summary:'Compare two portfolios with the same value at risk, then simulate 10,000 years of insurance losses.',
  context:'Independent undergraduate thesis · XJTLU',methods:'Monte Carlo, extreme value theory, portfolio optimization',
  question:'Can two insurers face the same cutoff but different capital needs?',
- intro:'A loss threshold tells an insurer how often it might be exceeded. To plan for a difficult year, the insurer also needs to know how large losses could be once they cross that threshold.',
+ intro:'For 100 equally likely loss scenarios, 95% VaR is the 95th loss when sorted from smallest to largest. To plan for a difficult year, the insurer also needs to know how large losses could be once they cross that threshold.',
  contribution:'I reviewed the literature, processed claims, simulated loss distributions, and compared value at risk (VaR) with tail value at risk (TVaR). I used a threshold that varied over time with extreme value theory to study changing exposure, then explored how an insurer could allocate capital across a portfolio.',
  exhibit:'Stress the largest loss',
- chart:'insurance',note:'Illustrative portfolios of 100 equally likely losses each, in thousands of dollars. These are teaching examples, separate from the thesis data.',
+ chart:'insurance',note:'Each example has 100 equally likely losses, shown in US dollars. These are teaching examples, separate from the thesis data.',
  conclusion:'Both portfolios have the same 95 smallest losses, with the 95th at $100,000. Changing just the largest loss leaves 95% VaR fixed. TVaR moves because it averages the five largest losses. That is why I consider both measures when comparing capital needs.',
  limit:'Very high thresholds leave few extreme observations for estimation. Lower thresholds bring more ordinary claims into the tail model. The choice of threshold affects the estimate.',
  source:'Hongyi He, Application of Risk Measurement and Risk Management to Insurance Companies, BSc final-year project, Xi’an Jiaotong-Liverpool University, 2025.'
 },
 {
  id:'credit',category:'Risk & finance',field:'Credit risk',title:'Credit early warnings',
- summary:'A hands-on look at the trade-off between missing a risky account and sending too many alerts.',
+ summary:'Test a credit score and weigh the cost of missing a risky account against the burden of extra alerts.',
  context:'Financial leasing internship',methods:'ROC, KS statistic, cost-sensitive thresholds',
  question:'Which accounts should a credit team review first?',
  intro:'A review team has limited time. A low alert threshold can send many healthy accounts to the queue, but a high threshold may leave a serious risk unnoticed.',

@@ -2,9 +2,13 @@ const gallery=document.querySelector('#gallery');
 const filters=document.querySelector('#filters');
 const dialog=document.querySelector('#study');
 const panel=document.querySelector('#study-body');
+const views=dialog.querySelector('.views');
 const originalTitle=document.title;
-let selected='All', current=null, opener=null;
+let selected='All', current=null, opener=null, refreshLab=null;
 const matches=p=>selected==='All'||selected===p.category;
+const glyph='<svg class="icon" aria-hidden="true"><use href="#model-icon"/></svg>';
+const compactChart=window.matchMedia('(max-width:590px)');
+compactChart.addEventListener('change',()=>{if(dialog.open&&refreshLab)refreshLab()});
 
 function drawGallery(){
   const list=work.filter(matches);
@@ -12,11 +16,12 @@ function drawGallery(){
     button.setAttribute('aria-pressed',button.dataset.group===selected)
   }
   document.getElementById('match-count').textContent=list.length+(list.length===1?' project':' projects');
-  gallery.innerHTML=list.map(p=>
-    '<article class="card"><a href="#case-'+p.id+'" aria-haspopup="dialog" aria-label="Read '+p.title+'">'+
-    '<div class="cover"><img src="art/'+p.id+'.svg" alt="" width="800" height="480"></div>'+
-    '<p class="field">'+p.field+'</p><h3>'+p.title+'</h3><p class="summary">'+p.summary+'</p></a></article>'
-  ).join('');
+  gallery.innerHTML=list.map(p=>`
+    <article class="card"><a href="#case-${p.id}" aria-haspopup="dialog" aria-label="Read ${p.title}">
+    <div class="cover"><img src="art/${p.id}.svg" alt="" width="800" height="480"></div>
+    <p class="field">${p.field}</p><h3>${p.title}</h3><p class="summary">${p.summary}</p></a>
+    ${Labs.available(p.id)?`<a class="model-link" aria-haspopup="dialog" aria-label="Explore model for ${p.title}" href="#model-${p.id}">${glyph}Explore model</a>`:''}
+    </article>`).join('');
 }
 for(const name of ['All',...new Set(work.map(p=>p.category))]){
   const button=document.createElement('button');
@@ -27,8 +32,31 @@ for(const name of ['All',...new Set(work.map(p=>p.category))]){
 }
 drawGallery();
 
+function overview(p){
+  const list=work.filter(matches);
+  const next=list[(list.indexOf(p)+1)%list.length];
+  panel.innerHTML=
+    '<div class="case-hero"><img width="800" height="480" alt="" src="art/'+p.id+'.svg"><div><p class="field">'+p.field+'</p><h2 id="case-title">'+p.title+'</h2><p class="role">'+p.context+'</p></div></div>'+
+    '<div class="case-copy">'+
+    '<h3>'+p.question+'</h3><p>'+p.intro+'</p>'+
+    '<h4>My contribution</h4><p>'+p.contribution+'</p><p class="methods">'+p.methods+'</p>'+
+    (Labs.available(p.id)?'<button class="model-link" type="button" data-switch="model">'+glyph+'Explore the interactive model</button>':'')+
+    '<figure><h4>'+p.exhibit+'</h4><figcaption>'+p.note+'</figcaption><div class="exhibit"></div></figure>'+
+    '<h4>'+(p.id==='campus'?'What changed':'What I learned')+'</h4><p>'+p.conclusion+'</p><p>'+p.limit+'</p>'+
+    (p.links?'<div class="external">'+p.links.map(([name,url])=>'<a href="'+url+'">'+name+'</a>').join('')+'</div>':'')+
+    '<aside><b>Sources &amp; credits</b><p>'+p.source+'</p></aside>'+
+    '<div class="end"><button class="btn outline" data-dismiss>Back to projects</button>'+
+    (list.length>1?'<button type="button" class="btn primary" data-next="'+next.id+'">Next project</button>':'')+'</div></div>';
+  drawExhibit(p.chart, panel.querySelector('.exhibit'));
+}
+
+let lastRoute=null;
 function route(){
-  const p=work.find(item=>location.hash==='#case-'+item.id);
+  if(location.hash===lastRoute)return;
+  lastRoute=location.hash;
+  const model=location.hash.startsWith('#model-');
+  const p=work.find(item=>location.hash==='#case-'+item.id||(Labs.available(item.id)&&location.hash==='#model-'+item.id));
+  refreshLab=null;
   if(!p){
     if(dialog.open)dialog.close();
     document.title=originalTitle;
@@ -37,24 +65,13 @@ function route(){
     opener=null;
     return
   }
-  if(!dialog.open)opener=gallery.querySelector('a[href="#case-'+p.id+'"]');
   if(!matches(p)){selected='All';drawGallery()}
   current=p;
-  document.title=p.title+' | Hongyi He';
-  const list=work.filter(matches);
-  const next=list[(list.indexOf(p)+1)%list.length];
-  panel.innerHTML=
-    '<div class="case-hero"><img width="800" height="480" alt="" src="art/'+p.id+'.svg"><div><p class="field">'+p.field+'</p><h2 id="case-title">'+p.title+'</h2><p class="role">'+p.context+'</p></div></div>'+
-    '<div class="case-copy">'+
-    '<h3>'+p.question+'</h3><p>'+p.intro+'</p>'+
-    '<h4>My contribution</h4><p>'+p.contribution+'</p><p class="methods">'+p.methods+'</p>'+
-    '<figure><h4>'+p.exhibit+'</h4><figcaption>'+p.note+'</figcaption><div class="exhibit"></div></figure>'+
-    '<h4>'+(p.id==='campus'?'What changed':'What I learned')+'</h4><p>'+p.conclusion+'</p><p>'+p.limit+'</p>'+
-    (p.links?'<div class="external">'+p.links.map(([name,url])=>'<a href="'+url+'">'+name+'</a>').join('')+'</div>':'')+
-    '<aside><b>Sources &amp; credits</b><p>'+p.source+'</p></aside>'+
-    '<div class="end"><button class="btn outline" data-dismiss>Back to projects</button>'+
-    (list.length>1?'<button type="button" class="btn primary" data-next="'+next.id+'">Next project</button>':'')+'</div></div>';
-  drawExhibit(p.chart, panel.querySelector('.exhibit'));
+  document.title=p.title+(model?' · Modeling':'')+' | Hongyi He';
+  views.innerHTML=Labs.available(p.id)?`<a href="#case-${p.id}" data-switch="overview" aria-current="${!model}">Overview</a>
+    <a href="#model-${p.id}" data-switch="model" aria-current="${model}">${glyph}<span>Modeling<span class="long-title"> &amp; methodology</span></span></a>`:'Project details';
+  if(model)refreshLab=Labs.mount(panel,p.id);
+  else overview(p);
   if(!dialog.open)dialog.showModal();
   dialog.scrollTop=0;
   dialog.querySelector('.dismiss').focus({preventScroll:true});
@@ -64,17 +81,30 @@ function dismissStudy(){
   history.replaceState(null,'','#work');route();
   document.getElementById('work').scrollIntoView()
 }
-gallery.addEventListener('click',ev=>{
-  const a=ev.target.closest('a');
-  if(!a||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey||ev.button!==0)return;
-  ev.preventDefault();
-  history.pushState({openedHere:true},'',a.hash);
-  route();
-});
+function ordinary(ev){
+ return !ev.metaKey&&!ev.ctrlKey&&!ev.shiftKey&&!ev.altKey&&ev.button===0
+}
+for(const container of [gallery,document.querySelector('#skills')]){
+ container.addEventListener('click',ev=>{
+   const a=ev.target.closest('a');
+   if(!a||!ordinary(ev))return;
+   ev.preventDefault();
+   opener=a;
+   history.pushState({openedHere:true},'',a.hash);
+   route();
+ });
+}
 dialog.addEventListener('cancel',e=>{e.preventDefault();dismissStudy()});
 dialog.addEventListener('click',e=>{
   const next=e.target.closest('[data-next]');
-  if(next){
+  const toggle=e.target.closest('[data-switch]');
+  if(toggle){
+    if(toggle.tagName==='A'&&!ordinary(e))return;
+    e.preventDefault();
+    const prefix=toggle.dataset.switch==='model'?'#model-':'#case-';
+    history.replaceState(history.state,'',prefix+current.id);
+    route()
+  }else if(next){
     history.replaceState(history.state,'','#case-'+next.dataset.next);
     route();
   }else if(e.target.closest('[data-dismiss]'))dismissStudy();
@@ -84,7 +114,7 @@ dialog.addEventListener('click',e=>{
   }
 });
 window.addEventListener('popstate',route);
-window.addEventListener('hashchange',()=>{if((current?'#case-'+current.id:'')!==location.hash)route()});
+window.addEventListener('hashchange',route);
 route();
 
 const copyButton=document.getElementById('copy-email');
