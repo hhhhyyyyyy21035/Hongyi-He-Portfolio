@@ -28,6 +28,17 @@ Codex drafted the English summaries, checked figures against project materials, 
 
 After the first version was published, Hongyi chose to feature insurance research, the credit early-warning model, and market volatility. Codex moved these three cases into the first row and aligned the filter sequence, next-project navigation, and repository index. Existing links to individual studies stay the same.
 
+## Modeling revision
+
+Hongyi asked whether the portfolio showed enough modeling experience and approved a round of changes to make the methods easier to inspect. Codex added a technical skills index and four interactive views. The original project summaries, contributions and sources remain under Overview.
+
+- **Insurance** uses a new Poisson–Pareto simulation with 10,000 years, a maximum likelihood estimate of severity shape and a comparison with expected losses. The example holds the parameters fixed. The thesis discussion explains the separate dynamic threshold work.
+- **Credit** fits weights of evidence and logistic regression on 900 synthetic accounts, then scores 300 held-out accounts. A separate 12-score example matches the original overview.
+- **Pricing** fits a through-origin regression to fictional price events and resamples pairs 2,000 times. The comparison isolates how the chosen sample affects the estimate. It makes no claim about actual customer demand.
+- **Audit** uses two example balances to illustrate Fourier amplitude. The text reports the separate SEC study, the correction for multiple tests and the follow-up on matched issuers.
+
+Codex wrote numerical checks in [tests/models.cjs](tests/models.cjs) and exercised the controls, filters and skill links in a browser. Narrow previews covered widths of 320, 390 and 540 CSS pixels. A first reset test exposed stale results after the form values changed. After revising the reset handler, all four views restored their original numbers, charts and interpretations.
+
 ## Source and privacy decisions
 
 - Campus Comps uses the public project’s methodology notes and links to its original site.
